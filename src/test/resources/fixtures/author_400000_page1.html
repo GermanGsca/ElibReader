@@ -1,0 +1,3390 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="robots" content="noindex,nofollow">
+<title>Олейникова Светлана Александровна - Список публикаций</title>
+
+<script type="text/javascript" src="/jquery.min.js"></script>
+<script type="text/javascript" src="/jquery.tools.min.js"></script>
+<script type="text/javascript" src="/fancybox/jquery.fancybox-1.3.4.pack.js"></script>
+<script type="text/javascript" src="/fancybox/jquery.easydrag.js"></script>
+<script type="text/javascript" src="/elibrary1.js"></script>
+<script type="text/javascript" src="/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<link rel="stylesheet" href="/fancybox/jquery.fancybox-1.3.4.css" type="text/css" media="screen">
+<link rel="stylesheet" href="/style_sm.css" type="text/css" media="screen">
+
+<SCRIPT LANGUAGE="JavaScript">
+
+but_blue_hover=new Image();
+but_blue_hover.src="/images/but_blue_hover.png";
+but_red_hover=new Image();
+but_red_hover.src="/images/but_red_hover.png";
+but_gray_hover=new Image();
+but_gray_hover.src="/images/but_gray_hover.png";
+
+w_down=new Image();
+w_down.src="/pic/w_show.gif";
+w_up=new Image();
+w_up.src="/pic/w_hide.gif";
+ws_down=new Image();
+ws_down.src="/images/or_er2_down.gif";
+ws_up=new Image();
+ws_up.src="/images/or_close2.gif";
+
+var selRow;
+var row_color;
+function onRowClick(row){
+  if(row != selRow){
+     if (selRow != null){
+        selRow.bgColor = row_color;
+     }
+  selRow = row;
+  row_color = row.bgColor;
+  selRow.bgColor="#e8e8e8";
+  }
+}
+function hideShow(elem,parent) {
+  var child =  document.getElementById(elem);
+  child.className = child.className == "collapsed" ? "expanded" : "collapsed";
+  if (parent.className == "win_expandable") parent.src = child.className == "collapsed" ? w_down.src : w_up.src;
+}
+function hideShowSel(elem) {
+  var child =  document.getElementById(elem);
+  child.className = child.className == "collapsed" ? "expanded" : "collapsed";
+  var imgparent =  document.getElementById('img_'+elem);
+  if (imgparent.className == "win_expandable") imgparent.src = child.className == "collapsed" ? ws_down.src : ws_up.src;
+  var txtparent =  document.getElementById('txt_'+elem);
+  if (txtparent.className == "win_expandable") txtparent.innerHTML = child.className == "collapsed" ? "Раскрыть" : "Скрыть";
+}
+function hideShowSel1(elem) {
+  var child =  document.getElementById(elem);
+  $('#'+elem).slideToggle(500, function(){didScroll = true;})
+  child.className = child.className == "collapsed1" ? "expanded1" : "collapsed1";
+  if (child.className == "collapsed1") {
+    $('#'+elem).slideUp(500, function(){didScroll = true;})}
+  else {
+    $('#'+elem).slideDown(500, function(){didScroll = true;})}
+  var txtparent =  document.getElementById('txt_'+elem);
+  if (txtparent.className == "win_expandable") txtparent.innerHTML = child.className == "collapsed1" ? "▼" : "▲";
+}
+function RowSelect(row,sel){
+  var rbgc = sel==1 ? "#e8e8e8" : "#f5f5f5";
+  $('#'+row+' td').attr('bgColor', rbgc);
+}
+function select_all(){
+  $('input:checkbox[name^="tid"]').attr('checked', true);
+  $('input:checkbox[name^="pid"]').attr('checked', true);
+  $('tr[id^="arw"] td').attr('bgColor', "#e8e8e8");
+  $('tr[id^="brw"] td').attr('bgColor', "#e8e8e8");
+}
+function deselect_all(){
+  $('input:checkbox[name^="tid"]').attr('checked', false);
+  $('input:checkbox[name^="pid"]').attr('checked', false);
+  $('tr[id^="arw"] td').attr('bgColor', "#f5f5f5");
+  $('tr[id^="brw"] td').attr('bgColor', "#f5f5f5");
+}
+function select_options(sname){
+  $('input:checkbox[name^="'+sname+'s_"]').attr('checked', true);
+  $('tr[name^="'+sname+'_"]').attr('bgColor', "#dddddd");
+  checked_count(sname);
+  isnew=1;
+  }
+function deselect_options(sname){
+  $('input:checkbox[name^="'+sname+'s_"]').attr('checked', false);
+  $('tr[name^="'+sname+'_"]').attr('bgColor', "#f5f5f5");
+  checked_count(sname);
+  isnew=1;
+}
+function wait_load_options(sname){
+  $('span[name="'+sname+'sheader"]').text('загружается...');
+}
+function checked_count(sname){
+  var nb=$('input:checkbox[name^="'+sname+'s_"]:checked').length;
+  if (nb>0){$('span[name="'+sname+'sheader"]').html('(выделено: ' + nb + ')')}
+  else{$('span[name="'+sname+'sheader"]').text('')}
+}
+var ir=0;
+function resizelist(sname, offset) {
+ if (ir <= offset+10) {
+  ir=ir+1;
+  $('div[id="'+sname+'_options"]').height(ir+50);
+  window.setTimeout('resizelist("'+sname+'", '+offset+')', 1);
+ }
+}
+var rubricloaded=0;
+var titleloaded=0;
+var orgloaded=0;
+var authorloaded=0;
+var yearloaded=0;
+var typeloaded=0;
+var catloaded=0;
+var roleloaded=0;
+var keywordloaded=0;
+var isnew=0;
+
+$(document).ready(function() { 
+	didScroll=true;
+
+
+
+$('#rubric_order').change(function() { 
+var selids="";
+$('input:checkbox[id^="rubrics_"]:checked').each(function(){
+  selids += $(this).attr('name').substring(8) + "|"});
+$('#rubrics_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$('#rubrics_options').load("author_items_rubrics.asp?id=400000&order=" + $('#rubric_order').val() + "&selids=" + selids + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random());
+rubricloaded=1;
+})
+$('*[id$="_rubrics"]').click(function() { 
+hideShowSel1('rubrics');
+if (rubricloaded==0){
+$('#rubrics_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$.get("author_items_rubrics.asp?id=400000&order=" + $('#rubric_order').val() + "&selids=" + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random(), function(data) {
+  $('#rubrics_options').html(data);
+  if ($('#rubrics_table').height()<=200){$('#rubrics_options').height($('#rubrics_table').height()+10)}
+  else {$('#rubrics_options').height(200)};
+  rubricloaded=1;
+  })
+}
+else {
+  if ($('#rubrics_table').height()<=200){$('#rubrics_options').height($('#rubrics_table').height()+10)}
+  else {$('#rubrics_options').height(200)};
+}
+})
+
+
+$('#title_order').change(function() { 
+var selids="";
+$('input:checkbox[id^="titles_"]:checked').each(function(){
+  selids += $(this).attr('name').substring(7) + "|"});
+$('#titles_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$('#titles_options').load("author_items_titles.asp?id=400000&order=" + $('#title_order').val() + "&selids=" + selids + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random());
+titleloaded=1;
+})
+$('*[id$="_titles"]').click(function() { 
+hideShowSel1('titles');
+if (titleloaded==0){
+$('#titles_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$.get("author_items_titles.asp?id=400000&order=" + $('#title_order').val() + "&selids=" + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random(), function(data) {
+  $('#titles_options').html(data);
+  if ($('#titles_table').height()<=200){$('#titles_options').height($('#titles_table').height()+10)}
+  else {$('#titles_options').height(200)};
+  titleloaded=1;
+  })
+}
+else {
+  if ($('#titles_table').height()<=200){$('#titles_options').height($('#titles_table').height()+10)}
+  else {$('#titles_options').height(200)};
+}
+})
+
+
+$('#org_order').change(function() { 
+var selids="";
+$('input:checkbox[id^="orgs_"]:checked').each(function(){
+  selids += $(this).attr('name').substring(5) + "|"});
+$('#orgs_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$('#orgs_options').load("author_items_orgs.asp?id=400000&order=" + $('#org_order').val() + "&selids=" + selids + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random());
+orgloaded=1;
+})
+$('*[id$="_orgs"]').click(function() { 
+hideShowSel1('orgs');
+if (orgloaded==0){
+$('#orgs_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$.get("author_items_orgs.asp?id=400000&order=" + $('#org_order').val() + "&selids=" + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random(), function(data) {
+  $('#orgs_options').html(data);
+  if ($('#orgs_table').height()<=200){$('#orgs_options').height($('#orgs_table').height()+10)}
+  else {$('#orgs_options').height(200)};
+  orgloaded=1;
+  })
+}
+else {
+  if ($('#orgs_table').height()<=200){$('#orgs_options').height($('#orgs_table').height()+10)}
+  else {$('#orgs_options').height(200)};
+}
+})
+
+
+$('#author_order').change(function() { 
+var selids="";
+$('input:checkbox[id^="authors_"]:checked').each(function(){
+  selids += $(this).attr('name').substring(8) + "|"});
+selids = encodeURIComponent(selids);
+$('#authors_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$('#authors_options').load("author_items_authors.asp?id=400000&order=" + $('#author_order').val() + "&selids=" + selids + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random());
+authorloaded=1;
+})
+$('*[id$="_authors"]').click(function() { 
+hideShowSel1('authors');
+if (authorloaded==0){
+$('#authors_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$.get("author_items_authors.asp?id=400000&order=" + $('#author_order').val() + "&selids=" + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random(), function(data) {
+  $('#authors_options').html(data);
+  if ($('#authors_table').height()<=200){$('#authors_options').height($('#authors_table').height()+10)}
+  else {$('#authors_options').height(200)};
+  authorloaded=1;
+  })
+}
+else {
+  if ($('#authors_table').height()<=200){$('#authors_options').height($('#authors_table').height()+10)}
+  else {$('#authors_options').height(200)};
+}
+})
+
+
+$('#year_order').change(function() { 
+var selids="";
+$('input:checkbox[id^="years_"]:checked').each(function(){
+  selids += $(this).attr('name').substring(6) + "|"});
+$('#years_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$('#years_options').load("author_items_years.asp?id=400000&order=" + $('#year_order').val() + "&selids=" + selids + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random());
+yearloaded=1;
+})
+$('*[id$="_years"]').click(function() { 
+hideShowSel1('years');
+if (yearloaded==0){
+$('#years_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$.get("author_items_years.asp?id=400000&order=" + $('#year_order').val() + "&selids=" + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random(), function(data) {
+  $('#years_options').html(data);
+  if ($('#years_table').height()<=200){$('#years_options').height($('#years_table').height()+10)}
+  else {$('#years_options').height(200)};
+  yearloaded=1;
+  })
+}
+else {
+  if ($('#years_table').height()<=200){$('#years_options').height($('#years_table').height()+10)}
+  else {$('#years_options').height(200)};
+}
+})
+
+
+$('#type_order').change(function() { 
+var selids="";
+$('input:checkbox[id^="types_"]:checked').each(function(){
+  selids += $(this).attr('name').substring(6) + "|"});
+$('#types_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$('#types_options').load("author_items_types.asp?id=400000&order=" + $('#type_order').val() + "&selids=" + selids + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random());
+typeloaded=1;
+})
+$('*[id$="_types"]').click(function() { 
+hideShowSel1('types');
+if (typeloaded==0){
+$('#types_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$.get("author_items_types.asp?id=400000&order=" + $('#type_order').val() + "&selids=" + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random(), function(data) {
+  $('#types_options').html(data);
+  if ($('#types_table').height()<=200){$('#types_options').height($('#types_table').height()+10)}
+  else {$('#types_options').height(200)};
+  typeloaded=1;
+  })
+}
+else {
+  if ($('#types_table').height()<=200){$('#types_options').height($('#types_table').height()+10)}
+  else {$('#types_options').height(200)};
+}
+})
+
+
+$('#cat_order').change(function() { 
+var selids="";
+$('input:checkbox[id^="cats_"]:checked').each(function(){
+  selids += $(this).attr('name').substring(6) + "|"});
+$('#cats_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$('#cats_options').load("author_items_cats.asp?id=400000&order=" + $('#cat_order').val() + "&selids=" + selids + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random());
+catloaded=1;
+})
+$('*[id$="_cats"]').click(function() { 
+hideShowSel1('cats');
+if (catloaded==0){
+$('#cats_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$.get("author_items_cats.asp?id=400000&order=" + $('#cat_order').val() + "&selids=" + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random(), function(data) {
+  $('#cats_options').html(data);
+  if ($('#cats_table').height()<=200){$('#cats_options').height($('#cats_table').height()+10)}
+  else {$('#cats_options').height(200)};
+  catloaded=1;
+  })
+}
+else {
+  if ($('#cats_table').height()<=200){$('#cats_options').height($('#cats_table').height()+10)}
+  else {$('#cats_options').height(200)};
+}
+})
+
+
+$('#role_order').change(function() { 
+var selids="";
+$('input:checkbox[id^="roles_"]:checked').each(function(){
+  selids += $(this).attr('name').substring(6) + "|"});
+$('#roles_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$('#roles_options').load("author_items_roles.asp?id=400000&order=" + $('#role_order').val() + "&selids=" + selids + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random());
+roleloaded=1;
+})
+$('*[id$="_roles"]').click(function() { 
+hideShowSel1('roles');
+if (roleloaded==0){
+$('#roles_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$.get("author_items_roles.asp?id=400000&order=" + $('#role_order').val() + "&selids=" + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random(), function(data) {
+  $('#roles_options').html(data);
+  if ($('#roles_table').height()<=200){$('#roles_options').height($('#roles_table').height()+10)}
+  else {$('#roles_options').height(200)};
+  roleloaded=1;
+  })
+}
+else {
+  if ($('#roles_table').height()<=200){$('#roles_options').height($('#roles_table').height()+10)}
+  else {$('#roles_options').height(200)};
+}
+})
+
+
+$('#keyword_order').change(function() { 
+var selids="";
+$('input:checkbox[id^="keywords_"]:checked').each(function(){
+  selids += $(this).attr('name').substring(9) + "|"});
+$('#keywords_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$('#keywords_options').load("author_items_keywords.asp?id=400000&order=" + $('#keyword_order').val() + "&selids=" + selids + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random());
+keywordloaded=1;
+})
+$('*[id$="_keywords"]').click(function() { 
+hideShowSel1('keywords');
+if (keywordloaded==0){
+$('#keywords_options').html("<br>&nbsp;&nbsp;&nbsp;Загружается...");
+$.get("author_items_keywords.asp?id=400000&order=" + $('#keyword_order').val() + "&selids=" + "&show_hash=0&show_refs=1&hide_doubles=1&rand=" + Math.random(), function(data) {
+  $('#keywords_options').html(data);
+  if ($('#keywords_table').height()<=200){$('#keywords_options').height($('#keywords_table').height()+10)}
+  else {$('#keywords_options').height(200)};
+  keywordloaded=1;
+  })
+}
+else {
+  if ($('#keywords_table').height()<=200){$('#keywords_options').height($('#keywords_table').height()+10)}
+  else {$('#keywords_options').height(200)};
+}
+})
+
+
+})
+
+function reset_form(){
+  var frm = document.forms["results"];
+  deselect_options("rubric"); 
+  deselect_options("title"); 
+  deselect_options("org"); 
+  deselect_options("author"); 
+  deselect_options("year"); 
+  deselect_options("type"); 
+  deselect_options("cat"); 
+  deselect_options("role"); 
+  deselect_options("keyword"); 
+}
+function pub_search(){
+  var frm = document.forms["results"];
+    frm.pagenum.value=1;
+    frm.action="author_items.asp";
+    frm.target="";
+    frm.submit()
+}
+
+
+function itembox_add(){
+  var frm = document.forms["results"];
+  var issel=0;
+  frm.items_all.value="";
+  for (var i = 0; i < frm.elements.length; i++) {
+    if (frm.elements[i].name.substring(0,3)=="tid"){
+       if (frm.elements[i].checked) {
+	     issel=issel+1;
+	     frm.items_all.value = frm.items_all.value + frm.elements[i].name.substring(3, frm.elements[i].name.length) + "|";
+	   }
+    }
+	}
+	if (issel==0) {
+    alerts ("Не выделено ни одной публикации")}
+	else {
+    $.fancybox({
+      href : 'itembox_select.asp?items_all='+frm.items_all.value ,
+      title : '',
+			padding : 20,     
+			width : 480,
+			height : 400,
+			overlayOpacity : 0.3,	
+			overlayColor : '#000',
+			speedIn : 500,
+			hideOnOverlayClick : false,
+			enableEscapeButton : true,
+			type : 'iframe'
+    });
+  }
+}
+
+function itembox_add_all(){
+  var frm = document.forms["results"];
+	$.fancybox({
+		href : 'itembox_select.asp?listid='+frm.listid.value ,
+		title : '',
+		padding : 20,     
+		width : 480,
+		height : 400,
+		overlayOpacity : 0.3,	
+		overlayColor : '#000',
+		speedIn : 500,
+		hideOnOverlayClick : false,
+		enableEscapeButton : true,
+		type : 'iframe'
+	});
+}
+
+function items_rubric_add(){
+  var frm = document.forms["results"];
+  var issel=0;
+  frm.items_all.value="";
+  for (var i = 0; i < frm.elements.length; i++) {
+    if (frm.elements[i].name.substring(0,3)=="tid"){
+       if (frm.elements[i].checked) {
+	     issel=issel+1;
+	     frm.items_all.value = frm.items_all.value + frm.elements[i].name.substring(3, frm.elements[i].name.length) + "|";
+	   }
+    }
+ }
+ if (issel==0) {
+    alerts ("Не выделено ни одной публикации")}
+ else {
+  $.fancybox({
+    href : 'items_rubric_add.asp?items_all='+frm.items_all.value ,
+    title : '',
+	  padding : 20,     
+	  width : 480,
+	  height : 150,
+	  overlayOpacity : 0.3,	
+	  overlayColor : '#000',
+	  speedIn : 500,
+	  hideOnOverlayClick : false,
+	  enableEscapeButton : true,
+	  type : 'iframe'
+  });
+ }
+}
+function newquery(){
+  document.forms["results"].action="querybox.asp";
+  document.forms["results"].target="";
+  document.forms["results"].submit()
+}
+function show_help(topic){
+  anewwin=window.open("", "addwin", "resizable=yes,scrollbars=yes,height=300,width=500,top=0,left=0");
+  document.forms["results"].action=topic;
+  document.forms["results"].target="addwin";
+  document.forms["results"].submit()
+}
+function load_article(id){
+
+  alerts("Для доступа к полному тексту необходимо вначале войти в библиотеку!");
+  document.getElementById("win_login").className = "expanded";
+  document.getElementById("img_login").src = w_up.src;
+  document.forms["login"].login.focus();
+
+}
+function url_article(idid, urlnum){
+
+  alerts("Для просмотра документа необходимо вначале войти в библиотеку!");
+  document.getElementById("win_login").className = "expanded";
+  document.getElementById("img_login").src = w_up.src;
+  document.forms["login"].login.focus();
+
+}
+function order_item(id, pr){
+
+  alerts("Для заказа полного текста публикации необходимо вначале войти в библиотеку!");
+  document.getElementById("win_login").className = "expanded";
+  document.getElementById("img_login").src = w_up.src;
+  document.forms["login"].login.focus();
+
+}
+function goto_page(pnum){
+  var frm = document.forms["results"];
+  frm.pagenum.value=pnum;
+  frm.action="author_items.asp";
+  frm.target="";
+  frm.submit()
+}
+
+function author_items_print(){
+  var frm = document.forms["results"];
+  anewwin=window.open("", "author_items_print400000", "resizable=yes,scrollbars=yes,menubar=yes,height=600,width=700,top=50,left=50");
+  frm.action="author_items_print.asp";
+  frm.target="author_items_print400000";
+  frm.submit()
+}
+
+
+
+function show_author_refs(iid){
+
+  alerts("Для доступа к этой странице необходимо вначале войти в библиотеку!");
+  document.getElementById("win_login").className = "expanded";
+  document.forms["login"].login.focus();
+
+}
+
+
+function isVisible(tag) {
+    var t = $(tag);
+    var w = $(window);
+    var wt = w.scrollTop();
+    var tt = t.offset().top;
+    var tb = tt + t.height();
+    return ((tb <= wt + w.height()) && (tt >= wt));
+}
+function pdf_icon(b) {
+  if (!b.prop("shown") && isVisible(b)) {
+    b.prop("shown", true);
+    b.load("ispdf.asp?itemid=" + b.attr('name').substring(4) + "&rand=" + Math.random());
+  }
+}
+function get_pdfs(){
+  $('div[id^="pdf_"]:not(prop("shown"))').each(function(){
+    pdf_icon($(this))
+  });
+}
+setInterval(function() {
+  if ( didScroll2 ) {
+	didScroll2=false;
+	get_pdfs();
+    }
+ }, 200);
+
+</SCRIPT>
+</head>
+
+<body onLoad='document.all.loading.style.display="none"; document.all.thepage.style.display=""'>
+
+<div id="loading" style="position:absolute; width:100%; text-align:center; top:300px;">
+Пожалуйста, подождите, <br>пока Ваш запрос будет обработан
+<br><img src="/pic/query_wait.gif" border=0 width=31 height=31 vspace=5></div>
+
+<div id="thepage" style="display: none">
+<table width=100% cellpadding=0 cellspacing=0 border=0>
+<tr><td width=100% align=center valign=top>
+
+
+<table  cellpadding=0 cellspacing=0 border=0>
+<tr><td width=170 align=left valign=top id="leftcol">
+
+<table border=0 cellspacing=0 cellpadding=0 width=150>
+
+<tr><td><a href="/defaultx.asp"><img src="/images/welcome1.jpg" width=150 title="НАУЧНАЯ ЭЛЕКТРОННАЯ БИБЛИОТЕКА eLIBRARY.RU" border=0 vspace=15></a></td></tr>
+
+
+<tr><td><a href="/defaultx.asp"><img id="elibrary_logo" src="/images/elibrary_logo2.svg" width=150 height=39 border=0 vspace=10 title="eLIBRARY.RU - НАУЧНАЯ ЭЛЕКТРОННАЯ БИБЛИОТЕКА"></a></td></tr>
+<script language="JavaScript">
+if (supportsSVG) {
+  document.getElementById("elibrary_logo").src="/images/elibrary_logo2.svg";}
+else {
+  document.getElementById("elibrary_logo").src="/images/elibrary_logo.gif";}
+</script>
+<tr><td><img src="/pic/1pix.gif" vspace=7></td></tr>
+
+<tr><td width=100% align=center valign=top>
+
+<div class="left-panel">
+
+<table border=0 cellspacing=0 cellpadding=0 width=140>
+<tr><td width=100% align=center valign=top><font color=#F26C4F><b><span class="expandable" onClick="$('#win_basket').slideToggle(500, function(){didScroll = true;})" title="Состояние корзины в электронном магазине eLIBRARY.ru">КОРЗИНА</span></b></font>
+</td></tr>
+</table>
+
+<div ID="win_basket" class="collapsed">
+<div style="height: 10px;"></div>
+
+<table border=0 cellspacing=0 cellpadding=2 width=140>
+
+<tr><td width=100% align=center valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Всего в корзине:&nbsp;</font><font color=#00008f><b><span id="basket_num">0</span></b>&nbsp;публ.</font></td></tr>
+<tr><td width=100% align=center valign=top>
+&nbsp;<font color=#000000>на сумму:&nbsp;</font><font color=#00008f><b><span id="basket_sum">0</span></b>&nbsp;руб.</font></td></tr>
+</td></tr>
+
+</table>
+
+<div style="height: 10px;"></div>
+
+<table border=0 cellspacing=0 cellpadding=0 width=140>
+<tr class="menub"><td align=center width=30 valign=bottom><a href="/basket.asp"><img src="/images/basket.png" width=15 height=15 border=0></a></td><td align=left width=110 valign=top><a href="/basket.asp">Содержание корзины</a></td></tr>
+</table>
+
+</div>
+</div>
+</td></tr>
+
+<tr><td><img src="/pic/1pix.gif" vspace=9></td></tr>
+<SCRIPT LANGUAGE="JavaScript">
+function check_search(){
+if (document.forms["search"].ftext.value.length > 1) {
+  var frm = document.forms["search"];
+  frm.action="/query_results.asp";
+  frm.target="";
+  frm.submit();
+  }
+else {
+  alert("Введите не менее двух символов");
+  }
+}
+function search_enter(event){ 
+  var keycode; 
+  event = event || window.event; 
+  keycode = event.keyCode || event.which;
+  if(keycode==13){
+    check_search();
+	return false;
+  }
+} 
+</SCRIPT>
+<FORM method=post name="search" onSubmit="return false">
+<input type="hidden" name="where_fulltext" value="on">
+<input type="hidden" name="where_name" value="on">
+<input type="hidden" name="where_abstract" value="on">
+<input type="hidden" name="where_keywords" value="on">
+<input type="hidden" name="where_affiliation" value="">
+<input type="hidden" name="where_references" value="">
+<input type="hidden" name="type_article" value="on">
+<input type="hidden" name="type_disser" value="on">
+<input type="hidden" name="type_book" value="on">
+<input type="hidden" name="type_report" value="on">
+<input type="hidden" name="type_conf" value="on">
+<input type="hidden" name="type_patent" value="on">
+<input type="hidden" name="type_preprint" value="on">
+<input type="hidden" name="type_grant" value="on">
+<input type="hidden" name="type_dataset" value="on">
+<input type="hidden" name="search_freetext" value="">
+<input type="hidden" name="search_morph" value="on">
+<input type="hidden" name="search_fulltext" value="">
+<input type="hidden" name="search_open" value="">
+<input type="hidden" name="search_results" value="">
+<input type="hidden" name="titles_all" value="">
+<input type="hidden" name="authors_all" value="">
+<input type="hidden" name="rubrics_all" value="">
+<input type="hidden" name="queryboxid" value="">
+<input type="hidden" name="itemboxid" value="">
+<input type="hidden" name="begin_year" value="">
+<input type="hidden" name="end_year" value="">
+<input type="hidden" name="issues" value="all">
+<input type="hidden" name="orderby" value="rank">
+<input type="hidden" name="order" value="rev">
+<input type="hidden" name="changed" value="1">
+
+<tr><td width=100% align=center valign=top>
+
+<div class="left-panel">
+
+<table border=0 cellspacing=0 cellpadding=0 width=140>
+<tr><td width=100% align=center valign=top><font color=#F26C4F><b><span class="expandable" onClick="$('#win_search').slideToggle(500, function(){didScroll = true;})" title="Поиск в Научной электронной библиотеке">ПОИСК</span></b></font>
+</td></tr>
+</table>
+<div ID="win_search" class="collapsed">
+
+<table border=0 cellspacing=0 cellpadding=0 width=140>
+<tr><td width=140 align=center valign=top>
+<div style="height: 10px;"></div>
+<div class="formfr" style="width:126px;"><input type=text id="ftext" name="ftext" value="" style="width:118px;" class="inputt" onKeyPress="search_enter(event);"></div>
+<div style="height: 11px;"></div>
+
+<div class="butblue" style="width: 52px;" onClick="check_search()">Найти</div>
+
+</td></tr>
+<tr><td><img src="/pic/1pix.gif"></td></tr>
+</table>
+
+<table border=0 cellspacing=0 cellpadding=0 width=140>
+<tr class="menub"><td align=center width=20 valign=bottom><img src="/images/or_kv.gif" width=7 height=7 vspace=1 class="shadow"></td><td align=left width=120 valign=top><a href="/querybox.asp?scope=newquery">Расширенный поиск</a></td></tr>
+
+
+<tr><td colspan=2><div style="height:3px;"></div></td></tr>
+<tr class="menub"><td align=center width=20 valign=bottom><img src="/images/or_kv.gif" width=7 height=7 vspace=1 class="shadow"></td><td align=left width=120 valign=top><a href="/neural_search.asp">Нейропоиск</a></td></tr>
+</table>
+<div style="height: 4px;"></div>
+</div>
+</div>
+
+</FORM>
+
+</td></tr>
+
+<tr><td><img src="/pic/1pix.gif" vspace=9></td></tr>
+<SCRIPT LANGUAGE="JavaScript">
+function check_all(){
+  if (document.forms["login"].login.value==""){
+    alert("Не указано имя пользователя!");
+	return false;
+	}
+  else if (document.forms["login"].password.value==""){
+    alert("Не указан пароль!");
+	return false;
+	}
+  else{
+    var frm = document.forms["login"];
+    frm.action="/start_session.asp";
+    frm.target="";
+    frm.submit();
+   }
+}
+function login_enter(event){ 
+  var keycode; 
+  event = event || window.event; 
+  keycode = event.keyCode || event.which;
+  if(keycode==13){
+    check_all();
+	return false;
+  }
+} 
+function sso_orgs(){
+  var frm = document.forms["results"];
+  $.fancybox({
+    href : 'sso_orgs.asp' ,
+    title : '',
+	  padding : 20,     
+	  width : 480,
+	  height : 200,
+	  overlayOpacity : 0.3,	
+	  overlayColor : '#000',
+	  speedIn : 500,
+	  hideOnOverlayClick : false,
+	  enableEscapeButton : true,
+	  type : 'iframe'
+  });
+}
+function show_hide_password(target){
+	var input = document.getElementById('password');
+	if (input.getAttribute('type') == 'password') {
+		target.classList.add('view');
+		input.setAttribute('type', 'text');
+	} 
+	else {
+		target.classList.remove('view');
+		input.setAttribute('type', 'password');
+	}
+	return false;
+}
+</SCRIPT>
+
+<FORM method=post name="login" onSubmit="return false">
+<input type=hidden name="rpage" value=https://www.elibrary.ru/author_items.asp?authorid=400000>
+<tr><td width=100% align=center valign=top>
+
+<div class="left-panel">
+
+<table border=0 cellspacing=0 cellpadding=0 width=140>
+<tr><td width=100% align=center valign=top><font color=#F26C4F><b><span class="expandable" onClick="$('#win_login').slideToggle(500, function(){didScroll = true;})" title="Вход в библиотеку для зарегистрированных пользователей">ВХОД</span></b></font>
+</td></tr>
+</table>
+
+<div ID="win_login" class="expanded">
+<div style="height: 10px;"></div>
+
+<table border=0 cellspacing=0 cellpadding=2 width=140>
+
+<tr><td width=100% align=left valign=top>
+&nbsp;<font color=#000000>IP-адрес компьютера:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f>91.122.44.237</font></td></tr>
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Название организации:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+
+<font color=#00008f>не определена</font></td></tr>
+
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Имя пользователя<br>&nbsp;или адрес эл. почты:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<div class="formfr" style="width:126px;"><input type=text id="login" name="login" value="" style="width:118px; text-align:center;" class="inputt" onKeyPress="login_enter(event)"></div>
+</td></tr>
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Пароль:</font></td></tr>
+<tr><td align=center width=100%>
+<div class="formfr" style="width:126px;"><input type=password id="password" name="password" value="" style="width:102px; text-align:center;" class="inputt" onKeyPress="login_enter(event)"><a href="#" class="password-control" onclick="return show_hide_password(this);"></a></div>
+</td></tr>
+
+<tr><td align=center width=100%>
+
+<div style="height: 9px;"></div>
+<div class="butred" style="width: 52px;" onClick="check_all()">Вход</div>
+<div style="height: 9px;"></div>
+
+</td></tr></table>
+
+<table border=0 cellspacing=3 cellpadding=0 width=140>
+<tr valign=middle class="menub"><td align=center width=30><input type=checkbox name="knowme"></td><td align=left width=101>Запомнить меня</td></tr>
+<tr class="menub"><td align=right width=30 valign=top><img src="/images/or_kv.gif" width=7 height=7 hspace=9 vspace=1 class="shadow"></td><td align=left width=101 valign=top ><a href="/access_terms.asp">Правила доступа</a></td></tr>
+<tr class="menub"><td align=right width=30 valign=top><img src="/images/or_kv.gif" width=7 height=7 hspace=9 vspace=1 class="shadow"></td><td align=left width=101 valign=top ><a href="/author_info.asp?isnew=1&rpage=https%3A%2F%2Fwww%2Eelibrary%2Eru%2Fauthor%5Fitems%2Easp%3Fauthorid%3D400000">Регистрация</a></td></tr>
+<tr class="menub"><td align=right width=30 valign=top><img src="/images/or_kv.gif" width=7 height=7 hspace=9 vspace=1 class="shadow"></td><td align=left width=101 valign=top ><a href="/pass_request.asp">Забыли пароль?</a></td></tr>
+
+
+<tr class="menub"><td align=right width=30 valign=top><img src="/images/or_kv.gif" width=7 height=7 hspace=9 vspace=1 class="shadow"></td><td align=left width=101 valign=top><a href="javascript:sso_orgs()">Вход через Вашу организацию</a></td></tr>
+
+
+</table>
+<div style="height: 4px;"></div>
+</div>
+</div>
+</td></tr>
+</FORM>
+
+<tr><td><img src="/pic/1pix.gif" vspace=9></td></tr>
+<tr><td width=100% align=center valign=top>
+
+<div class="left-panel">
+
+<table border=0 cellspacing=0 cellpadding=0 width=140>
+<tr><td width=100% align=center valign=top><font color=#F26C4F><b><span class="expandable" onClick="$('#win_goto').slideToggle(500, function(){didScroll = true;})" title="Быстрый переход на популярные страницы сайта">НАВИГАТОР</span></b></font>
+</td></tr>
+</table>
+
+<div ID="win_goto" class="collapsed">
+<div style="height: 10px;"></div>
+
+<table border=0 cellspacing=4 cellpadding=0 width=140>
+
+<tr valign=top><td width=25 align=center><img src="/images/bl_kv.gif" border=0 width=7 height=7 hspace=3 class="shadow"></td><td align=left width=115><a href="/titles.asp">ЖУРНАЛЫ</a></td></tr>
+<tr valign=top><td align=center><img src="/images/bl_kv.gif" border=0 width=7 height=7 hspace=3 class="shadow"></td><td align=left><a href="/books.asp">КНИГИ</a></td></tr>
+<tr valign=top><td align=center><img src="/images/bl_kv.gif" border=0 width=7 height=7 hspace=3 class="shadow"></td><td align=left><a href="/patents.asp">ПАТЕНТЫ</a></td></tr>
+<tr valign=top><td align=center><img src="/images/bl_kv.gif" border=0 width=7 height=7 hspace=3 class="shadow"></td><td align=left><a href="/querybox.asp">ПОИСК</a></td></tr>
+<tr valign=top><td align=center><img src="/images/bl_kv.gif" border=0 width=7 height=7 hspace=3 class="shadow"></td><td align=left><a href="/authors.asp">АВТОРЫ</a></td></tr>
+<tr valign=top><td align=center><img src="/images/bl_kv.gif" border=0 width=7 height=7 hspace=3 class="shadow"></td><td align=left><a href="/orgs.asp">ОРГАНИЗАЦИИ</a></td></tr>
+<tr valign=top><td align=center><img src="/images/bl_kv.gif" border=0 width=7 height=7 hspace=3 class="shadow"></td><td align=left><a href="/keywords.asp">КЛЮЧЕВЫЕ СЛОВА</a></td></tr>
+<tr valign=top><td align=center><img src="/images/bl_kv.gif" border=0 width=7 height=7 hspace=3 class="shadow"></td><td align=left><a href="/rubrics.asp">РУБРИКАТОР</a></td></tr>
+<tr valign=top><td align=center><img src="/images/bl_kv.gif" border=0 width=7 height=7 hspace=3 class="shadow"></td><td align=left><a href="/region_compare.asp">РЕГИОНЫ</a></td></tr>
+
+
+</table>
+
+<div style="height: 10px;"></div>
+
+<table border=0 cellspacing=0 cellpadding=0 width=140>
+<tr class="menub"><td align=right width=25 valign=bottom><img src="/images/or_kv.gif" width=7 height=7 border=0 hspace=6 vspace=1 class="shadow"></td><td align=left width=115 valign=top><a href="/defaultx.asp">Начальная страница</a></td></tr></table>
+<div style="height: 4px;"></div>
+
+</div>
+</div>
+</td></tr>
+
+<tr><td><img src="/pic/1pix.gif" vspace=9></td></tr>
+<tr><td width=100% align=center valign=top>
+
+<div class="left-panel">
+
+<table border=0 cellspacing=0 cellpadding=0 width=140>
+<tr><td width=100% align=center valign=top><font color=#F26C4F><b><span class="expandable" onClick="$('#win_legend').slideToggle(500, function(){didScroll = true;})" title="Назначение используе">ЛЕГЕНДА</span></b></font>
+</td></tr>
+</table>
+
+<div ID="win_legend" class="expanded">
+
+<div style="height: 10px;"></div>
+<table width=100% cellspacing=0 cellpadding=3 border=0 bgcolor=#eeeeee>
+<tr><td width=15% align=right valign=top><img src="/images/download_green.png" width=16 hspace=3 border=0></td><td width=85% align=left valign=middle><font color=#00008f>Доступ к полному тексту документа открыт</font></td></tr>
+<tr><td align=right valign=top><img src="/images/download_blue.png" width=16 hspace=3 border=0></td><td align=left valign=middle><font color=#00008f>Полный текст доступен на сайте издателя</font></td></tr>
+<tr><td align=right valign=top><img src="/images/download_yellow.png" width=16 hspace=3 border=0></td><td align=left valign=middle><font color=#00008f>Полный текст может быть получен через систему заказа</font></td></tr>
+<tr><td align=right valign=top><img src="/images/download_orange.png" width=16 hspace=3 border=0></td><td align=left valign=middle><font color=#00008f>Доступ к полному тексту закрыт</font></td></tr>
+<tr><td valign=top align=center><font color=#00008f>-</font></td><td align=left><font color=#00008f>Если иконки нет - полный текст документа отсутствует в НЭБ</font></td></tr>
+
+<tr><td valign=top align=right><img src="/images/ref.png" width=16 hspace=3 border=0></td>
+<td align=left><font color=#00008f>Публикация из списков цитируемой литературы</font></td></tr>
+
+</table>
+
+</div></div>
+</td></tr>
+
+
+<tr><td><img src="/pic/1pix.gif" vspace=9></td></tr>
+<SCRIPT LANGUAGE="JavaScript">
+function end_session(){
+
+  document.forms["session"].saveuser.value="1";
+
+  document.forms["session"].action="/end_session.asp";
+  document.forms["session"].target="";
+  document.forms["session"].submit()
+}
+</SCRIPT>
+<FORM action="/end_session.asp" method=POST name="session">
+<input type="hidden" name="saveuser" value="1">
+
+<tr><td width=100% align=center valign=top>
+
+<div class="left-panel">
+
+<table border=0 cellspacing=0 cellpadding=0 width=140>
+<tr><td width=100% align=center valign=top><font color=#F26C4F><b><span class="expandable" onClick="$('#win_session').slideToggle(500, function(){didScroll = true;})" title="Информация о текущей сессии пользователя">СЕССИЯ</span></b></font>
+</td></tr>
+</table>
+
+
+<div ID="win_session" class="collapsed">
+<div style="height: 10px;"></div>
+
+<table border=0 cellspacing=0 cellpadding=2 width=140>
+<tr><td width=100% align=left valign=top>
+&nbsp;<font color=#000000>Имя пользователя:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f>Незарегистрированный пользователь</font></td></tr>
+
+
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Начало работы:</font></td></tr>
+
+<tr><td width=100% align=center valign=top>
+<font color=#00008f>11.12.2026 17:08</font></td></tr>
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Время работы:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f>00:00</font></td></tr>
+</table>
+
+<div style="height: 10px;"></div>
+
+<table border=0 cellspacing=3 cellpadding=0 width=140>
+<tr class="menub"><td align=right width=30 valign=top><img src="/images/or_kv.gif" width=7 height=7 border=0 hspace=9 vspace=1 class="shadow"></td><td align=left width=101 valign=top><a href="/project_user_office.asp">Личный кабинет</a></td></tr>
+<tr class="menub"><td align=right width=30 valign=top><img src="/images/or_kv.gif" width=7 height=7 border=0 hspace=9 vspace=1 class="shadow"></td><td align=left width=101 valign=top><a href="javascript:end_session()">Закрыть сессию</a></td></tr>
+
+
+</table>
+<div style="height: 4px;"></div>
+
+</div>
+</div>
+</td></tr>
+
+<tr><td><img src="/pic/1pix.gif" vspace=9></td></tr>
+</FORM>
+
+<tr><td width=100% align=center valign=top>
+
+<div class="left-panel">
+
+<table border=0 cellspacing=0 cellpadding=0 width=140>
+<tr><td width=100% align=center valign=top><font color=#F26C4F><b><span class="expandable" onClick="$('#win_contact').slideToggle(500, function(){didScroll = true;})" title="Контактная информация Научной электронной библиотеки">КОНТАКТЫ</span></b></font>
+</td></tr>
+</table>
+
+<div ID="win_contact" class="collapsed">
+<div style="height: 10px;"></div>
+
+<table border=0 cellspacing=0 cellpadding=2 width=140>
+
+
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Служба поддержки:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f>+7 (495) 544-2494 доб. 1<br></font>
+<font color=#00008f><a href="mailto:support@elibrary.ru">support@elibrary.ru</a></font></td></tr>
+</td></tr>
+
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Издателям журналов:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f>+7 (495) 544-2494 доб. 2<br></font>
+<font color=#00008f><a href="mailto:publish@elibrary.ru">publish@elibrary.ru</a></font></td></tr>
+
+
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Издателям книг:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f>+7 (495) 544-2494 доб. 3<br></font>
+<font color=#00008f><a href="mailto:book@elibrary.ru">book@elibrary.ru</a></font></td></tr>
+
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Science Space для издательств:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f>+7 (495) 544-2494 доб. 4<br></font>
+<font color=#00008f><a href="mailto:info@sciencespace.ru">info@sciencespace.ru</a></font></td></tr>
+
+
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Science Index для организаций:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f>+7 (495) 544-2494 доб. 4<br></font>
+<font color=#00008f><a href="mailto:org@scienceindex.ru">org@scienceindex.ru</a></font></td></tr>
+
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Доступ к API:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f>+7 (495) 544-2494 доб. 4<br></font>
+<font color=#00008f><a href="mailto:api@elibrary.ru">api@elibrary.ru</a></font></td></tr>
+
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Подписчикам:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f>+7 (495) 544-2494 доб. 6<br></font>
+<font color=#00008f><a href="mailto:sales.team@elibrary.ru">sales.team@elibrary.ru</a></font></td></tr>
+
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Конференции, семинары:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f>+7 (495) 544-2494 доб. 7<br></font>
+<font color=#00008f><a href="mailto:conf@elibrary.ru">conf@elibrary.ru</a></font></td></tr>
+
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Почтовый адрес:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f><a href="/contact_new.asp">117246, г. Москва,
+Научный проезд, д. 14А, стр. 3, таунхаус 1</a></font></td></tr>
+
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Веб-сайт:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f><a href="https://elibrary.ru">https://elibrary.ru</a></font></td></tr>
+
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Telegram-канал:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f><a href="https://t.me/elibrary_ru_official" target=_blank>t.me/elibrary_ru_official</a></font></td></tr>
+
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>VK-канал:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f><a href="https://vk.ru/elibrary_ru_official" target=_blank>vk.ru/elibrary_ru_official</a></font></td></tr>
+
+<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>MAX-канал:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f><a href="https://max.ru/elibrary_ru_official" target=_blank>max.ru/elibrary_ru_official</a></font></td></tr>
+
+<!--<tr><td width=100% align=left valign=top>
+<div style="height: 2px;"></div>
+&nbsp;<font color=#000000>Размещение рекламы:</font></td></tr>
+<tr><td width=100% align=center valign=top>
+<font color=#00008f><a href="mailto:reklama@elibrary.ru">reklama@elibrary.ru</a></font></td></tr>-->
+
+</table>
+
+<div style="height: 10px;"></div>
+
+<table border=0 cellspacing=0 cellpadding=0 width=140>
+<tr class="menub"><td align=right width=30 valign=bottom><img src="/images/or_kv.gif" width=7 height=7 border=0 hspace=6 vspace=1 class="shadow"></td><td align=left width=110 valign=top><a href="/contact_new.asp">Схема проезда</a></td></tr>
+
+<tr class="menub"><td align=right width=30 valign=bottom><img src="/images/or_kv.gif" width=7 height=7 border=0 hspace=6 vspace=1 class="shadow"></td><td align=left width=110 valign=top><a href="https://support.elibrary.ru">Задать вопрос</a></td></tr>
+
+<tr class="menub"><td align=right width=30 valign=bottom><img src="/images/or_kv.gif" width=7 height=7 border=0 hspace=6 vspace=1 class="shadow"></td><td align=left width=110 valign=top><a href="/vacancy.asp">Вакансии</a></td></tr>
+
+</table>
+<div style="height: 4px;"></div>
+
+</div>
+</div>
+</td></tr>
+
+<tr><td><img src="/pic/1pix.gif" vspace=9></td></tr>
+<tr><td width=100% align=center valign=top>
+<div style="width: 140px;" class="help-panel">
+<table width=140 cellspacing=0 cellpadding=3 border=0>
+<tr><td width=15% align=right valign=top>
+<img src="/images/but_orange_i.gif" width=15 height=15 hspace=0 border=0></td>
+<td width=85% align=left valign=middle><font color=#00008f>По всем вопросам, связанным с работой в системе Science Index, обращайтесь, пожалуйста, в службу поддержки:<br><br>
++7 (495) 544-2494<br><a href="mailto:support@elibrary.ru">support@elibrary.ru</a></font>
+</td></tr>
+</table>
+</div>
+</td></tr>
+
+<tr><td><img src="/pic/1pix.gif" vspace=9></td></tr>
+
+
+</table>
+
+</td><td align=left valign=top>
+
+<FORM method=post name="results" onSubmit="return false">
+
+<table border=0 cellspacing=0 cellpadding=0>
+<tr><td width=600 align=left valign=top>
+
+<table width=580 border=0 cellspacing=0 cellpadding=0>
+<tr><td width=100% align=left valign=top>
+
+<div class="header-panel">
+<div style="margin: 0; border: 0; padding: 0 0 5px 0; text-align: center; font-size: 9pt;"><font color=#5674b9><b>СПИСОК ПУБЛИКАЦИЙ АВТОРА</b></font></div>
+</div>
+
+</td></tr></table>
+
+</td><td width=200 align=right valign=middle id="rightcol">
+
+
+<a href="/project_risc.asp"><img id="scienceindex_logo2" src="/images/scienceindex_logo2.svg" width=173 height=49 border=0 hspace=5 title="Информационно-аналитическая система SCIENCE INDEX"></a></td></tr>
+<script language="JavaScript">
+if (supportsSVG) {
+  document.getElementById("scienceindex_logo2").src="/images/scienceindex_logo2.svg";}
+else {
+  document.getElementById("scienceindex_logo2").src="/images/scienceindex_logo2.png";}
+</script>
+
+
+<tr><td align=left valign=top>
+
+<table width=580 border=0 cellspacing=0 cellpadding=0>
+
+<input type="hidden" name="itembox_name" value="">
+<input type="hidden" name="auth" value="">
+<input type="hidden" name="authorid" value="400000">
+<input type="hidden" name="authorhash" value="Олейникова С А">
+<input type="hidden" name="pagenum" value="1">
+<input type="hidden" name="add_all" value="">
+<input type="hidden" name="paysum" value="">
+<input type="hidden" name="slight" value="">
+<input type="hidden" name="show_refs" value="1">
+<input type="hidden" name="hide_doubles" value="1">
+<input type="hidden" name="items_all" value="">
+<input type="hidden" name="publs_all" value="">
+<input type="hidden" name="did" value="1">
+<input type="hidden" name="urlnum" value="1">
+<input type="hidden" name="listid" value="">
+
+<tr><td width=100% align=left valign=top>
+
+<div style="width:540px; margin:0 20px 20px 20px; border:0; padding:0; text-align: center; font-size: 9pt;">
+<font color=#F26C4F><b>ОЛЕЙНИКОВА СВЕТЛАНА АЛЕКСАНДРОВНА</b></font>  <span class="aster" title="Автор зарегистрирован в SCIENCE INDEX">*</span>
+<br><a href="org_about.asp?orgsid=1147">Воронежский государственный технический университет</a>, Факультет информационных технологий и компьютерной безопасности, Кафедра автоматизированных и вычислительных систем (Воронеж)
+
+</div>
+
+<div class="form-panel">
+
+<div style="margin:0; border:0; padding:0;">
+<font color=#F26C4F><b><span class="expandable" onClick="$('#show_param').slideToggle(500, function(){didScroll = true;})" title="Показать/скрыть параметры поиска">ПАРАМЕТРЫ</span></b></font>
+</div>
+
+<div id="show_param" class="expanded">
+
+<div style="height:5px;"></div>
+<table width=520 cellspacing=3 cellpadding=0 border=0>
+<tr valign=middle class="menus"><td width=30 align=right valign=middle><div id="txt_rubrics" class="win_expandable" style="color:#F26C4F;">▼</div></td><td width=481 align=left valign=middle><font color=#00008f>&nbsp;&nbsp;<span class="expandable" id="hdr_rubrics">ТЕМАТИКА</span></font><span id="rubricsheader" name="rubricsheader" style="color: #777777; padding: 10px;"></span></td></tr></table>
+
+<div id="rubrics" class="collapsed1" style="display: none; border:0; padding:0; margin:5px 0 0 0;">
+<table width=517 cellspacing=0 cellpadding=0 border=0 bgcolor=#5674b9>
+<tr><td width=107 align=right valign=middle><font color=#ffffff>Сортировка:</font>&nbsp;&nbsp;</td><td width=170 align=left valign=middle><select name="rubric_order" style="width:168px;" class="input" id="rubric_order">
+<option value="0" selected>по числу публикаций
+<option value="1" >по названию рубрики
+<option value="2" >выделенные в начале
+</select></td><td width=110 align=right valign=middle class="menus"><a href='javascript:select_options("rubric")'>Выделить все</a></td><td width=130 align=center valign=middle class="menus"><a href='javascript:deselect_options("rubric")'>Снять выделение</a></td></tr>
+</table>
+<div id="rubrics_options" style="height:50px; padding:0px; overflow:auto; width:517px; background:#f5f5f5; margin:10px 0 10px 0;">
+</div></div>
+
+<table width=520 cellspacing=3 cellpadding=0 border=0>
+<tr valign=middle class="menus"><td width=30 align=right valign=middle><div id="txt_titles" class="win_expandable" style="color:#F26C4F;">▼</div></td><td width=481 align=left valign=middle><font color=#00008f>&nbsp;&nbsp;<span class="expandable" id="hdr_titles">ЖУРНАЛЫ</span></font><span id="titlesheader" name="titlesheader" style="color: #777777; padding: 10px;"></span></td></tr></table>
+
+<div id="titles" class="collapsed1" style="display: none; border:0; padding:0; margin:5px 0 0 0;">
+<table width=517 cellspacing=0 cellpadding=0 border=0 bgcolor=#5674b9>
+<tr><td width=107 align=right valign=middle><font color=#ffffff>Сортировка:</font>&nbsp;&nbsp;</td><td width=170 align=left valign=middle><select name="title_order" style="width:168px" class="input" id="title_order">
+<option value="0" selected>по числу публикаций
+<option value="1" >по названию журнала
+<option value="2" >выделенные в начале
+</select></td><td width=110 align=right valign=middle class="menus"><a href='javascript:select_options("title")'>Выделить все</a></td><td width=130 align=center valign=middle class="menus"><a href='javascript:deselect_options("title")'>Снять выделение</a></td></tr>
+</table>
+<div id="titles_options" style="height:50px; padding:0px; overflow:auto; width:517px; background:#f5f5f5; margin:10px 0 10px 0;">
+</div></div>
+
+<table width=520 cellspacing=3 cellpadding=0 border=0>
+<tr valign=middle class="menus"><td width=30 align=right valign=middle><div id="txt_orgs" class="win_expandable" style="color:#F26C4F;">▼</div></td><td width=481 align=left valign=middle><font color=#00008f>&nbsp;&nbsp;<span class="expandable" id="hdr_orgs">ОРГАНИЗАЦИИ</span></font><span id="orgsheader" name="orgsheader" style="color: #777777; padding: 10px;"></span></td></tr></table>
+
+<div id="orgs" class="collapsed1" style="display: none; border:0; padding:0; margin:5px 0 0 0;">
+<table width=517 cellspacing=0 cellpadding=0 border=0 bgcolor=#5674b9>
+<tr><td width=107 align=right valign=middle><font color=#ffffff>Сортировка:</font>&nbsp;&nbsp;</td><td width=170 align=left valign=middle><select name="org_order" style="width:168px" class="input" id="org_order">
+<option value="0" selected>по числу публикаций
+<option value="1" >по названию организации
+<option value="2" >выделенные в начале
+</select></td><td width=110 align=right valign=middle class="menus"><a href='javascript:select_options("org")'>Выделить все</a></td><td width=130 align=center valign=middle class="menus"><a href='javascript:deselect_options("org")'>Снять выделение</a></td></tr>
+</table>
+<div id="orgs_options" style="height:50px; padding:0px; overflow:auto; width:517px; background:#f5f5f5; margin:10px 0 10px 0;">
+</div></div>
+
+<table width=520 cellspacing=3 cellpadding=0 border=0>
+<tr valign=middle class="menus"><td width=30 align=right valign=middle><div id="txt_authors" class="win_expandable" style="color:#F26C4F;">▼</div></td><td width=481 align=left valign=middle><font color=#00008f>&nbsp;&nbsp;<span class="expandable" id="hdr_authors">АВТОРЫ</span></font><span id="authorsheader" name="authorsheader" style="color: #777777; padding: 10px;"></span></td></tr></table>
+
+<div id="authors" class="collapsed1" style="display: none; border:0; padding:0; margin:5px 0 0 0;">
+<table width=517 cellspacing=0 cellpadding=0 border=0 bgcolor=#5674b9>
+<tr><td width=107 align=right valign=middle><font color=#ffffff>Сортировка:</font>&nbsp;&nbsp;</td><td width=170 align=left valign=middle><select name="author_order" style="width:168px" class="input" id="author_order">
+<option value="0" selected>по числу публикаций
+<option value="1" >по фамилии
+<option value="2" >выделенные в начале
+</select></td><td width=110 align=right valign=middle class="menus"><a href='javascript:select_options("author")'>Выделить все</a></td><td width=130 align=center valign=middle class="menus"><a href='javascript:deselect_options("author")'>Снять выделение</a></td></tr>
+</table>
+<div id="authors_options" style="height:50px; padding:0px; overflow:auto; width:517px; background:#f5f5f5; margin:10px 0 10px 0;">
+</div></div>
+
+<table width=520 cellspacing=3 cellpadding=0 border=0>
+<tr valign=middle class="menus"><td width=30 align=right valign=middle><div id="txt_years" class="win_expandable" style="color:#F26C4F;">▼</div></td><td width=481 align=left valign=middle><font color=#00008f>&nbsp;&nbsp;<span class="expandable" id="hdr_years">ГОДЫ</span></font><span id="yearsheader" name="yearsheader" style="color: #777777; padding: 10px;"></span></td></tr></table>
+
+<div id="years" class="collapsed1" style="display: none; border:0; padding:0; margin:5px 0 0 0;">
+<table width=517 cellspacing=0 cellpadding=0 border=0 bgcolor=#5674b9>
+<tr><td width=107 align=right valign=middle><font color=#ffffff>Сортировка:</font>&nbsp;&nbsp;</td><td width=170 align=left valign=middle><select name="year_order" style="width:168px" class="input" id="year_order">
+<option value="0" >по числу публикаций
+<option value="1" selected>по году
+<option value="2" >выделенные в начале
+</select></td><td width=110 align=right valign=middle class="menus"><a href='javascript:select_options("year")'>Выделить все</a></td><td width=130 align=center valign=middle class="menus"><a href='javascript:deselect_options("year")'>Снять выделение</a></td></tr>
+</table>
+<div id="years_options" style="height:50px; padding:0px; overflow:auto; width:517px; background:#f5f5f5; margin:10px 0 10px 0;">
+</div></div>
+
+<table width=520 cellspacing=3 cellpadding=0 border=0>
+<tr valign=middle class="menus"><td width=30 align=right valign=middle><div id="txt_types" class="win_expandable" style="color:#F26C4F;">▼</div></td><td width=481 align=left valign=middle><font color=#00008f>&nbsp;&nbsp;<span class="expandable" id="hdr_types">ТИП ПУБЛИКАЦИИ</span></font><span id="typesheader" name="typesheader" style="color: #777777; padding: 10px;"></span></td></tr></table>
+
+<div id="types" class="collapsed1" style="display: none; border:0; padding:0; margin:5px 0 0 0;">
+<table width=517 cellspacing=0 cellpadding=0 border=0 bgcolor=#5674b9>
+<tr><td width=107 align=right valign=middle><font color=#ffffff>Сортировка:</font>&nbsp;&nbsp;</td><td width=170 align=left valign=middle><select name="type_order" style="width:168px" class="input" id="type_order">
+<option value="0" selected>по числу публикаций
+<option value="1" >по типу публикации
+<option value="2" >выделенные в начале
+</select></td><td width=110 align=right valign=middle class="menus"><a href='javascript:select_options("type")'>Выделить все</a></td><td width=130 align=center valign=middle class="menus"><a href='javascript:deselect_options("type")'>Снять выделение</a></td></tr>
+</table>
+<div id="types_options" style="height:50px; padding:0px; overflow:auto; width:517px; background:#f5f5f5; margin:10px 0 10px 0;">
+</div></div>
+
+
+<table width=520 cellspacing=3 cellpadding=0 border=0>
+<tr valign=middle class="menus"><td width=30 align=right valign=middle><div id="txt_cats" class="win_expandable" style="color:#F26C4F;">▼</div></td><td width=481 align=left valign=middle><font color=#00008f>&nbsp;&nbsp;<span class="expandable" id="hdr_cats">КАТЕГОРИЯ ПУБЛИКАЦИИ</span></font><span id="catsheader" name="catsheader" style="color: #777777; padding: 10px;"></span></td></tr></table>
+
+<div id="cats" class="collapsed1" style="display: none; border:0; padding:0; margin:5px 0 0 0;">
+<table width=517 cellspacing=0 cellpadding=0 border=0 bgcolor=#5674b9>
+<tr><td width=107 align=right valign=middle><font color=#ffffff>Сортировка:</font>&nbsp;&nbsp;</td><td width=170 align=left valign=middle><select name="cat_order" style="width:168px" class="input" id="cat_order">
+<option value="0" >по числу цитирований
+<option value="1" selected>по категории публикации
+<option value="2" >выделенные в начале
+</select></td><td width=110 align=right valign=middle class="menus"><a href='javascript:select_options("cat")'>Выделить все</a></td><td width=130 align=center valign=middle class="menus"><a href='javascript:deselect_options("cat")'>Снять выделение</a></td></tr>
+</table>
+<div id="cats_options" style="height:50px; padding:0px; overflow:auto; width:517px; background:#f5f5f5; margin:10px 0 10px 0;">
+</div></div>
+
+
+<table width=520 cellspacing=3 cellpadding=0 border=0>
+<tr valign=middle class="menus"><td width=30 align=right valign=middle><div id="txt_roles" class="win_expandable" style="color:#F26C4F;">▼</div></td><td width=481 align=left valign=middle><font color=#00008f>&nbsp;&nbsp;<span class="expandable" id="hdr_roles">УЧАСТИЕ В ПУБЛИКАЦИИ</span></font><span id="rolesheader" name="rolesheader" style="color: #777777; padding: 10px;"></span></td></tr></table>
+
+<div id="roles" class="collapsed1" style="display: none; border:0; padding:0; margin:5px 0 0 0;">
+<table width=517 cellspacing=0 cellpadding=0 border=0 bgcolor=#5674b9>
+<tr><td width=107 align=right valign=middle><font color=#ffffff>Сортировка:</font>&nbsp;&nbsp;</td><td width=170 align=left valign=middle><select name="role_order" style="width:168px" class="input" id="role_order">
+<option value="0" selected>по числу публикаций
+<option value="1" >по способу участия
+<option value="2" >выделенные в начале
+</select></td><td width=110 align=right valign=middle class="menus"><a href='javascript:select_options("role")'>Выделить все</a></td><td width=130 align=center valign=middle class="menus"><a href='javascript:deselect_options("role")'>Снять выделение</a></td></tr>
+</table>
+<div id="roles_options" style="height:50px; padding:0px; overflow:auto; width:517px; background:#f5f5f5; margin:10px 0 10px 0;">
+</div></div>
+
+
+<table width=520 cellspacing=3 cellpadding=0 border=0>
+<tr valign=middle class="menus"><td width=30 align=right valign=middle><div id="txt_keywords" class="win_expandable" style="color:#F26C4F;">▼</div></td><td width=481 align=left valign=middle><font color=#00008f>&nbsp;&nbsp;<span class="expandable" id="hdr_keywords">КЛЮЧЕВЫЕ СЛОВА</span></font><span id="keywordsheader" name="keywordsheader" style="color: #777777; padding: 10px;"></span></td></tr></table>
+
+<div id="keywords" class="collapsed1" style="display: none; border:0; padding:0; margin:5px 0 0 0;">
+<table width=517 cellspacing=0 cellpadding=0 border=0 bgcolor=#5674b9>
+<tr><td width=107 align=right valign=middle><font color=#ffffff>Сортировка:</font>&nbsp;&nbsp;</td><td width=170 align=left valign=middle><select name="keyword_order" style="width:168px" class="input" id="keyword_order">
+<option value="0" selected>по числу публикаций
+<option value="1" >по ключевому слову
+<option value="2" >выделенные в начале
+</select></td><td width=110 align=right valign=middle class="menus"><a href='javascript:select_options("keyword")'>Выделить все</a></td><td width=130 align=center valign=middle class="menus"><a href='javascript:deselect_options("keyword")'>Снять выделение</a></td></tr>
+</table>
+<div id="keywords_options" style="height:50px; padding:0px; overflow:auto; width:517px; background:#f5f5f5; margin:10px 0 10px 0;">
+</div></div>
+
+<div style="height:5px;">&nbsp;</div>
+<table width=520 cellspacing=3 cellpadding=0 border=0>
+<tr valign=top class="menus"><td width=514 align=left valign=top><font color=#00008f>&nbsp;&nbsp;Показывать:</font></td></tr>
+<tr><td align=left valign=top>
+<div class="formfr"><select id="show_hash" name="show_hash" style="width:510px" class="input" onKeyPress="submit_enter(event)">
+<option value="0" selected>включенные в список работ автора (привязанные) публикации
+<option value="1" >непривязанные публикации, которые могут принадлежать данному автору
+
+</select></div></td></tr>
+</table>
+
+<table width=520 cellspacing=3 cellpadding=0 border=0>
+<tr><td align=right width=24><input type=checkbox name="check_show_refs" id="check_show_refs" checked onClick='if (this.checked) {document.forms["results"].show_refs.value="1";} else {document.forms["results"].show_refs.value="0";}'></td><td align=left width=484>- учитывать публикации, извлеченные из списков цитируемой литературы&nbsp;<img src="/images/but_orange_question.gif" class="imghelp help" title='<p>Показываются не только публикации, имеющие полное библиографическое описание в РИНЦ, но и публикации автора, извлеченные из списков цитируемой литературы. Это позволяет учесть публикации, отсутствующие в РИНЦ, но при этом хорошо цитируемые в современной научной литературе</p>'></td></tr>
+<tr><td align=right width=24><input type=checkbox name="check_hide_doubles" id="check_hide_doubles" checked onClick='if (this.checked) {document.forms["results"].hide_doubles.value="1";} else {document.forms["results"].hide_doubles.value="0";}'></td><td align=left width=484>- объединять оригинальные и переводные версии статей и переиздания книг&nbsp;<img src="/images/but_orange_question.gif" class="imghelp help" title='<p>В этом режиме разные версии одной и той же публикации (например, ее оригинальная и переводная версии, или повторные издания одной и той же монографии) объединяются в группу и при расчетах всех показателей автора учитываются как одна публикация. В том числе ссылки, сделанные из таких публикаций, засчитываются как одна ссылка</p>'></td></tr>
+</table>
+
+<div style="height:5px;"></div>
+<table width=520 cellspacing=3 cellpadding=0 border=0>
+<tr valign=top class="menus"><td width=170 align=left valign=top><font color=#00008f>&nbsp;&nbsp;Сортировка:</font></td><td width=15></td><td width=139 align=left valign=top><font color=#00008f>&nbsp;&nbsp;Порядок:</font></td><td width=15></td><td width=80></td><td width=80></td></tr>
+<tr align=left valign=top>
+<td><div class="formfr"><select id="sortorder" name="sortorder" style="width:166px" class="input" onChange='var ord = document.forms["results"].order; switch(this.value) {case "0" : ord.value="1"; break; case "1" : ord.value="0"; break; case "6" : ord.value="1"; break; case "2" : ord.value="1"; break; case "3" : ord.value="1"; break; case "4" : ord.value="1"; break; case "5" : ord.value="0"; break; case "7" : ord.value="1"; break; }' onKeyPress="submit_enter(event)">
+<option value="0" selected>по дате выпуска
+<option value="1" >по названию публикации
+<option value="2" >по году и первому автору
+<option value="6" >по году и названию
+<option value="5" >по первому автору
+<option value="3" >по числу цитирований
+<option value="4" >по дате размещения
+<option value="7" >по тематической близости
+</select></div></td>
+<td></td>
+<td><div class="formfr"><select id="order" name="order" style="width:135px" class="input" onKeyPress="submit_enter(event)">
+<option value="0" >по возрастанию
+<option value="1" selected>по убыванию
+</select></div></td>
+<td></td>
+<td align=left valign=middle>
+<div class="butblue" style="width: 67px;" onClick="reset_form()">Очистить</div>
+</td>
+<td align=right valign=middle>
+<div class="butred" style="width: 67px;" onClick="pub_search()">Поиск</div>
+</td>
+</tr>
+</table>
+
+<div style="height:8px;"></div>
+</div>
+</div>
+
+
+<a name="list"></a>
+<div style="width: 480px; margin: 10px 0 10px 30px; border: 0; padding: 10px 20px 7px 20px; text-align: center;" >
+<table width=480 cellspacing=3 cellpadding=0 border=0>
+<tr><td width=40 align=right valign=top><img src="images/but_orange_i.gif" width=15 height=15 hspace=10 border=0></td><td width=431 align=left valign=top class="redref"><font color=#00008f>Всего найдено</font> <b><font color=#ff0000>220</font></b> <font color=#00008f>публикаций с общим количеством цитирований: </font><b><font color=#ff0000><span id="totalcited"></span></font></b><font color=#00008f>.<br>Показано на данной странице: с <b>1</b> по <b>100</b>.</font></td></tr></table>
+</div>
+
+<table width=580 cellspacing=0 cellpadding=3 id="restab" style="border-spacing: 0px 4px; table-layout: fixed;">
+<tr align=center valign=middle height=15>
+<td width=28><font color=#555555>&nbsp;<b>№</b></font></td>
+<td width=510><font color=#555555><b>Публикация</b></font></td>
+<td width=24><span title="Число цитирований публикации в РИНЦ"><font color=#555555><b>Цит.</b></font></span></td></tr>
+<tr><td colspan=3>
+<div style="width: 574px;" class="table-line"></div>
+</td></tr>
+
+<tr><td colspan=3 height=0></td></tr>
+
+
+<tr valign=middle id="arw91559178">
+<td align=center valign=top class="select-tr-left"><a name="x91559178"></a>
+<font color=#00008f><b>1.</b></font><br><input type=checkbox name="tid91559178" id="tid91559178"  onClick='if (this.checked) {RowSelect("arw91559178",1)} else {RowSelect("arw91559178",0)}'><div id="pdf_91559178" name="pdf_91559178"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=91559178"><b><span style="line-height:1.0;">УПРАВЛЕНИЕ ПРОГРАММНЫМ ИНЖИНИРИНГОМ</span></b></a><br>
+<font color=#00008f>
+
+Труды открытой Международной научно-практической конференции /  Воронеж, 2026. 
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw91892304">
+<td align=center valign=top class="select-tr-left"><a name="x91892304"></a>
+<font color=#00008f><b>2.</b></font><br><input type=checkbox name="tid91892304" id="tid91892304"  onClick='if (this.checked) {RowSelect("arw91892304",1)} else {RowSelect("arw91892304",0)}'><div id="pdf_91892304" name="pdf_91892304"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=91892304"><b><span style="line-height:1.0;">КОНТЕКСТНО-ОРИЕНТИРОВАННЫЙ МЕТОД МАСШТАБИРОВАНИЯ СЕРВИСОВ KUBERNETES НА ОСНОВЕ БИЗНЕС-ЛОГИКИ ПРИЛОЖЕНИЯ</span></b></a><br><font color=#00008f><i>Яременко Д.А., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Научная опора Воронежской области.&nbsp;Сборник трудов победителей конкурса научно-исследовательских работ студентов и аспирантов ВГТУ по приоритетным направлениям развития науки и технологий. Воронеж, 2026.  С. 114-116.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw91559199">
+<td align=center valign=top class="select-tr-left"><a name="x91559199"></a>
+<font color=#00008f><b>3.</b></font><br><input type=checkbox name="tid91559199" id="tid91559199"  onClick='if (this.checked) {RowSelect("arw91559199",1)} else {RowSelect("arw91559199",0)}'><div id="pdf_91559199" name="pdf_91559199"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=91559199"><b><span style="line-height:1.0;">РАЗРАБОТКА МАТЕМАТИЧЕСКОГО И АЛГОРИТМИЧЕСКОГО ОБЕСПЕЧЕНИЯ СИСТЕМЫ МОНИТОРИНГА РАВНОВЕСИЯ МОБИЛЬНОГО ШАГАЮЩЕГО РОБОТА</span></b></a><br><font color=#00008f><i>Кашко В.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Управление программным инжинирингом.&nbsp;Труды открытой Международной научно-практической конференции. Воронеж, 2026.  С. 122-128.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw91559202">
+<td align=center valign=top class="select-tr-left"><a name="x91559202"></a>
+<font color=#00008f><b>4.</b></font><br><input type=checkbox name="tid91559202" id="tid91559202"  onClick='if (this.checked) {RowSelect("arw91559202",1)} else {RowSelect("arw91559202",0)}'><div id="pdf_91559202" name="pdf_91559202"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=91559202"><b><span style="line-height:1.0;">РЕКУРСИВНЫЙ АЛГОРИТМ ВНЕСЕНИЯ КОРРЕКЦИЙ В РАСПИСАНИЕ УЧЕБНЫХ ЗАНЯТИЙ</span></b></a><br><font color=#00008f><i>Сторожева Д.И., Сащенко Д.Л., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Управление программным инжинирингом.&nbsp;Труды открытой Международной научно-практической конференции. Воронеж, 2026.  С. 137-141.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw89176503">
+<td align=center valign=top class="select-tr-left"><a name="x89176503"></a>
+<font color=#00008f><b>5.</b></font><br><input type=checkbox name="tid89176503" id="tid89176503"  onClick='if (this.checked) {RowSelect("arw89176503",1)} else {RowSelect("arw89176503",0)}'><div id="pdf_89176503" name="pdf_89176503"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=89176503"><b><span style="line-height:1.0;">ОСОБЕННОСТИ ЭВОЛЮЦИОННОГО АЛГОРИТМА ДЛЯ РЕШЕНИЯ ЗАДАЧИ АВТОМАТИЧЕСКОГО ФОРМИРОВАНИЯ РАСПИСАНИЯ ЗАНЯТИЙ В ВУЗЕ</span></b></a><br><font color=#00008f><i>Сащенко Д.Л., Сторожева Д.И.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Цифровые, компьютерные и информационные технологии в науке и образовании.&nbsp;Сборник статей III Межрегиональной научно-практической конференции с международным участием. Брянск, 2026.  С. 150-154.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw89224608">
+<td align=center valign=top class="select-tr-left"><a name="x89224608"></a>
+<font color=#00008f><b>6.</b></font><br><input type=checkbox name="tid89224608" id="tid89224608"  onClick='if (this.checked) {RowSelect("arw89224608",1)} else {RowSelect("arw89224608",0)}'><div id="pdf_89224608" name="pdf_89224608"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=89224608"><b><span style="line-height:1.0;">МУЛЬТИМОДАЛЬНЫЙ ПОИСК И РАНЖИРОВАНИЕ ТОВАРОВ В РЕКОМЕНДАТЕЛЬНЫХ СИСТЕМАХ</span></b></a><br><font color=#00008f><i>Олейникова С.А., Котов А.В.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Оптимизация и моделирование в автоматизированных системах.&nbsp;Труды Международной молодежной научной школы. Воронеж, 2026.  С. 209-213.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw91559215">
+<td align=center valign=top class="select-tr-left"><a name="x91559215"></a>
+<font color=#00008f><b>7.</b></font><br><input type=checkbox name="tid91559215" id="tid91559215"  onClick='if (this.checked) {RowSelect("arw91559215",1)} else {RowSelect("arw91559215",0)}'><div id="pdf_91559215" name="pdf_91559215"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=91559215"><b><span style="line-height:1.0;">ПЕРСОНАЛИЗАЦИЯ ПОИСКОВЫХ РЕЗУЛЬТАТОВ С ИСПОЛЬЗОВАНИЕМ НЕЙРОННЫХ СЕТЕЙ</span></b></a><br><font color=#00008f><i>Котов А.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Управление программным инжинирингом.&nbsp;Труды открытой Международной научно-практической конференции. Воронеж, 2026.  С. 225-229.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw91892351">
+<td align=center valign=top class="select-tr-left"><a name="x91892351"></a>
+<font color=#00008f><b>8.</b></font><br><input type=checkbox name="tid91892351" id="tid91892351"  onClick='if (this.checked) {RowSelect("arw91892351",1)} else {RowSelect("arw91892351",0)}'><div id="pdf_91892351" name="pdf_91892351"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=91892351"><b><span style="line-height:1.0;">РЕАЛИЗАЦИЯ КЛИЕНТСКОЙ ЧАСТИ ПЛАТФОРМЫ СТУДЕНЧЕСКИХ ПРОЕКТОВ НА ОСНОВЕ РАЗДЕЛЯЕМОГО СОСТОЯНИЯ</span></b></a><br><font color=#00008f><i>Любченко Я.В., Ефимьев Д.И., Машнев М.О., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Научная опора Воронежской области.&nbsp;Сборник трудов победителей конкурса научно-исследовательских работ студентов и аспирантов ВГТУ по приоритетным направлениям развития науки и технологий. Воронеж, 2026.  С. 269-272.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw91739504">
+<td align=center valign=top class="select-tr-left"><a name="x91739504"></a>
+<font color=#00008f><b>9.</b></font><br><input type=checkbox name="tid91739504" id="tid91739504"  onClick='if (this.checked) {RowSelect("arw91739504",1)} else {RowSelect("arw91739504",0)}'><div id="pdf_91739504" name="pdf_91739504"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=91739504"><b><span style="line-height:1.0;">ПОСТРОЕНИЕ МНОГОФУНКЦИОНАЛЬНОГО АГЕНТА НА БАЗЕ ГЛУБОКОГО ОБУЧЕНИЯ С ПОДКРЕПЛЕНИЕМ</span></b></a><br><font color=#00008f><i>Кашко В.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Актуальные проблемы прикладной математики, информатики и механики.&nbsp;Сборник материалов Международной научной конференции. Воронеж, 2026.  С. 285-291.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw91559189">
+<td align=center valign=top class="select-tr-left"><a name="x91559189"></a>
+<font color=#00008f><b>10.</b></font><br><input type=checkbox name="tid91559189" id="tid91559189"  onClick='if (this.checked) {RowSelect("arw91559189",1)} else {RowSelect("arw91559189",0)}'><div id="pdf_91559189" name="pdf_91559189"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=91559189"><b><span style="line-height:1.0;">ОПТИМИЗАЦИЯ ETL ПРОЦЕССА СБОРА И ОБРАБОТКИ ДАННЫХ ДЛЯ АНАЛИТИКИ И МАШИННОГО ОБУЧЕНИЯ</span></b></a><br><font color=#00008f><i>Щербаков А.А., Акопян Э.А., Синютин А.Е., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Управление программным инжинирингом.&nbsp;Труды открытой Международной научно-практической конференции. Воронеж, 2026.  С. 65-70.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw89114820">
+<td align=center valign=top class="select-tr-left"><a name="x89114820"></a>
+<font color=#00008f><b>11.</b></font><br><input type=checkbox name="tid89114820" id="tid89114820"  onClick='if (this.checked) {RowSelect("arw89114820",1)} else {RowSelect("arw89114820",0)}'><div id="pdf_89114820" name="pdf_89114820"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=89114820"><b><span style="line-height:1.0;">АРХИТЕКТУРА НЕЙРОННОЙ СЕТИ МНОГОФУНКЦИОНАЛЬНОГО АГЕНТА НА БАЗЕ ГЛУБОКОГО ОБУЧЕНИЯ С ПОДКРЕПЛЕНИЕМ</span></b></a><br><font color=#00008f><i>Кашко В.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=89114815">Вестник Воронежского государственного технического университета</a>. 
+2026. Т. 22. <a href="/contents.asp?id=89114815&selid=89114820">№&nbsp;1</a>.  С. 35-44.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw91651006">
+<td align=center valign=top class="select-tr-left"><a name="x91651006"></a>
+<font color=#00008f><b>12.</b></font><br><input type=checkbox name="tid91651006" id="tid91651006"  onClick='if (this.checked) {RowSelect("arw91651006",1)} else {RowSelect("arw91651006",0)}'><div id="pdf_91651006" name="pdf_91651006"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=91651006"><b><span style="line-height:1.0;">АРХИТЕКТУРА ИНТЕЛЛЕКТУАЛЬНОГО ПРОГРАММНОГО АГЕНТА ДЛЯ ИЗВЛЕЧЕНИЯ КОНТЕНТА ИЗ ДИНАМИЧЕСКИХ ВЕБ-СИСТЕМ</span></b></a><br><font color=#00008f><i>Акопян Э.А., Садовничий Д.Я., Синютин А.Е., Щербаков А.А., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=91650992">Вестник Воронежского государственного технического университета</a>. 
+2026. Т. 22. <a href="/contents.asp?id=91650992&selid=91651006">№&nbsp;2</a>.  С. 110-118.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw91651001">
+<td align=center valign=top class="select-tr-left"><a name="x91651001"></a>
+<font color=#00008f><b>13.</b></font><br><input type=checkbox name="tid91651001" id="tid91651001"  onClick='if (this.checked) {RowSelect("arw91651001",1)} else {RowSelect("arw91651001",0)}'><div id="pdf_91651001" name="pdf_91651001"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=91651001"><b><span style="line-height:1.0;">МАСШТАБИРОВАНИЕ ВЫЧИСЛЕНИЙ БОЛЬШИХ ЯЗЫКОВЫХ МОДЕЛЕЙ ПРИ НЕВОЗМОЖНОСТИ ДОБАВЛЕНИЯ ДОПОЛНИТЕЛЬНЫХ УСКОРИТЕЛЕЙ В ОДНУ МАШИНУ С ПОМОЩЬЮ РАСПРЕДЕЛЁННЫХ ВЫЧИСЛЕНИЙ</span></b></a><br><font color=#00008f><i>Любченко Я.В., Панков Р.А., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=91650992">Вестник Воронежского государственного технического университета</a>. 
+2026. Т. 22. <a href="/contents.asp?id=91650992&selid=91651001">№&nbsp;2</a>.  С. 73-79.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw92091927">
+<td align=center valign=top class="select-tr-left"><a name="x92091927"></a>
+<font color=#00008f><b>14.</b></font><br><input type=checkbox name="tid92091927" id="tid92091927"  onClick='if (this.checked) {RowSelect("arw92091927",1)} else {RowSelect("arw92091927",0)}'><div id="pdf_92091927" name="pdf_92091927"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=92091927"><b><span style="line-height:1.0;">СРАВНИТЕЛЬНЫЙ АНАЛИЗ СИНХРОННОГО И ПРОКСИМАЛЬНОГО МЕТОДОВ ОБУЧЕНИЯ С ПОДКРЕПЛЕНИЕМ С РАЗЛИЧНЫМИ АРХИТЕКТУРАМИ НЕЙРОННЫХ СЕТЕЙ НА ПРИМЕРЕ СРЕДЫ CARTPOLE</span></b></a><br><font color=#00008f><i>Кашко В.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=92091918">Вестник Воронежского государственного университета. Серия: Системный анализ и информационные технологии</a>. 
+2026. <a href="/contents.asp?id=92091918&selid=92091927">№&nbsp;1</a>.  С. 86-98.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw89277761">
+<td align=center valign=top class="select-tr-left"><a name="x89277761"></a>
+<font color=#00008f><b>15.</b></font><br><input type=checkbox name="tid89277761" id="tid89277761"  onClick='if (this.checked) {RowSelect("arw89277761",1)} else {RowSelect("arw89277761",0)}'><div id="pdf_89277761" name="pdf_89277761"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=89277761"><b><span style="line-height:1.0;">АЛГОРИТМИЧЕСКАЯ МОДЕЛЬ ОТБОРА НАУЧНЫХ МЕРОПРИЯТИЙ НА ОСНОВЕ ПРОФИЛЯ НАУЧНОЙ АКТИВНОСТИ СОТРУДНИКОВ ВУЗА</span></b></a><br><font color=#00008f><i>Олейникова С.А., Щербаков А.А., Синютин А.Е., Акопян Э.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=89277755">Моделирование систем и процессов</a>. 
+2026. Т. 19. <a href="/contents.asp?id=89277755&selid=89277761">№&nbsp;1</a>.  С. 54-61.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw89277764">
+<td align=center valign=top class="select-tr-left"><a name="x89277764"></a>
+<font color=#00008f><b>16.</b></font><br><input type=checkbox name="tid89277764" id="tid89277764"  onClick='if (this.checked) {RowSelect("arw89277764",1)} else {RowSelect("arw89277764",0)}'><div id="pdf_89277764" name="pdf_89277764"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=89277764"><b><span style="line-height:1.0;">МАТЕМАТИЧЕСКАЯ МОДЕЛЬ ЗАДАЧИ ФОРМИРОВАНИЯ И КОРРЕКТИРОВКИ УЧЕБНЫХ ЗАНЯТИЙ В ВУЗЕ</span></b></a><br><font color=#00008f><i>Сащенко Д.Л., Олейникова С.А., Сторожева Д.И., Недикова Т.Н.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=89277755">Моделирование систем и процессов</a>. 
+2026. Т. 19. <a href="/contents.asp?id=89277755&selid=89277764">№&nbsp;1</a>.  С. 87-94.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw91491916">
+<td align=center valign=top class="select-tr-left"><a name="x91491916"></a>
+<font color=#00008f><b>17.</b></font><br><input type=checkbox name="tid91491916" id="tid91491916"  onClick='if (this.checked) {RowSelect("arw91491916",1)} else {RowSelect("arw91491916",0)}'><div id="pdf_91491916" name="pdf_91491916"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=91491916"><b><span style="line-height:1.0;">ЭКСПЕРИМЕНТАЛЬНОЕ ОБОСНОВАНИЕ ЭФФЕКТИВНОСТИ РАЗРАБОТАННОЙ СИСТЕМЫ УПРАВЛЕНИЯ ШАГАЮЩИМ РОБОТОМ</span></b></a><br><font color=#00008f><i>Кашко В.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=91491903">Информационные технологии в строительных, социальных и экономических системах</a>. 
+2026. <a href="/contents.asp?id=91491903&selid=91491916">№&nbsp;2&nbsp;(40)</a>.  С. 70-75.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw81420841">
+<td align=center valign=top class="select-tr-left"><a name="x81420841"></a>
+<font color=#00008f><b>18.</b></font><br><input type=checkbox name="tid81420841" id="tid81420841"  onClick='if (this.checked) {RowSelect("arw81420841",1)} else {RowSelect("arw81420841",0)}'><div id="pdf_81420841" name="pdf_81420841"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=81420841"><b><span style="line-height:1.0;">УПРАВЛЕНИЕ ПРОГРАММНЫМ ИНЖИНИРИНГОМ</span></b></a><br>
+<font color=#00008f>
+
+труды открытой Международной научно-практической конференции /  Воронеж, 2025. 
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw83259551">
+<td align=center valign=top class="select-tr-left"><a name="x83259551"></a>
+<font color=#00008f><b>19.</b></font><br><input type=checkbox name="tid83259551" id="tid83259551"  onClick='if (this.checked) {RowSelect("arw83259551",1)} else {RowSelect("arw83259551",0)}'><div id="pdf_83259551" name="pdf_83259551"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=83259551"><b><span style="line-height:1.0;">АЛГОРИТМ КОРРЕКЦИИ ПЛАНА-ГРАФИКА ВЫПОЛНЕНИЯ ЗАДАЧ В IT-ПРОЕКТЕ</span></b></a><br><font color=#00008f><i>Олейникова С.А., Дятчина А.В.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Информационные технологии в моделировании и управлении: подходы, методы, решения.&nbsp;Сборник материалов VIII Всероссийской научной конференции с международным участием. Тольятти, 2025.  С. 125-131.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw82840547">
+<td align=center valign=top class="select-tr-left"><a name="x82840547"></a>
+<font color=#00008f><b>20.</b></font><br><input type=checkbox name="tid82840547" id="tid82840547"  onClick='if (this.checked) {RowSelect("arw82840547",1)} else {RowSelect("arw82840547",0)}'><div id="pdf_82840547" name="pdf_82840547"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=82840547"><b><span style="line-height:1.0;">ОБОБЩЁННЫЙ АЛГОРИТМ РЕШЕНИЯ ЗАДАЧИ УПРАВЛЕНИЯ ШАГАЮЩИМ РОБОТОМ НА БАЗЕ ИНТЕЛЛЕКТУАЛЬНОГО АГЕНТА С ИСПОЛЬЗОВАНИЕМ МЕТОДОВ ГЛУБОКОГО ОБУЧЕНИЯ С ПОДКРЕПЛЕНИЕМ</span></b></a><br><font color=#00008f><i>Кашко В.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Научная опора Воронежской области.&nbsp;Сборник трудов победителей конкурса научно-исследовательских работ студентов и аспирантов ВГТУ по приоритетным направлениям развития науки и технологий. Воронеж, 2025.  С. 155-158.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+1</td></tr>
+
+
+
+<tr valign=middle id="arw82866967">
+<td align=center valign=top class="select-tr-left"><a name="x82866967"></a>
+<font color=#00008f><b>21.</b></font><br><input type=checkbox name="tid82866967" id="tid82866967"  onClick='if (this.checked) {RowSelect("arw82866967",1)} else {RowSelect("arw82866967",0)}'><div id="pdf_82866967" name="pdf_82866967"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=82866967"><b><span style="line-height:1.0;">ВЛИЯНИЕ АРХИТЕКТУРЫ ГЛУБОКОЙ НЕЙРОННОЙ СЕТИ НА ФУНКЦИОНИРОВАНИЕ АЛГОРИТМА ГРАДИЕНТА СТРАТЕГИИ ИСПОЛНИТЕЛЬ-КРИТИК А2С</span></b></a><br><font color=#00008f><i>Кашко В.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Актуальные проблемы прикладной математики, информатики и механики.&nbsp;cборник трудов Международной научной конференции. Воронеж, 2025.  С. 233-238.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw82840576">
+<td align=center valign=top class="select-tr-left"><a name="x82840576"></a>
+<font color=#00008f><b>22.</b></font><br><input type=checkbox name="tid82840576" id="tid82840576"  onClick='if (this.checked) {RowSelect("arw82840576",1)} else {RowSelect("arw82840576",0)}'><div id="pdf_82840576" name="pdf_82840576"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=82840576"><b><span style="line-height:1.0;">РАЗРАБОТКА АЛГОРИТМИЧЕСКОГО И ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ ДЛЯ СПЕЦИАЛИЗИРОВАННОГО E-MAIL-СЕРВИСА</span></b></a><br><font color=#00008f><i>Веников Д.И., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Научная опора Воронежской области.&nbsp;Сборник трудов победителей конкурса научно-исследовательских работ студентов и аспирантов ВГТУ по приоритетным направлениям развития науки и технологий. Воронеж, 2025.  С. 234-237.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw82627491">
+<td align=center valign=top class="select-tr-left"><a name="x82627491"></a>
+<font color=#00008f><b>23.</b></font><br><input type=checkbox name="tid82627491" id="tid82627491"  onClick='if (this.checked) {RowSelect("arw82627491",1)} else {RowSelect("arw82627491",0)}'><div id="pdf_82627491" name="pdf_82627491"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=82627491"><b><span style="line-height:1.0;">ФОРМАЛИЗАЦИЯ ЗАДАЧИ УПРАВЛЕНИЯ ШАГАЮЩИМ РОБОТОМ НА ОСНОВЕ АЛГОРИТМОВ ОБУЧЕНИЯ С ПОДКРЕПЛЕНИЕМ</span></b></a><br><font color=#00008f><i>Олейникова С.А., Кашко В.В.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Интеллектуальные информационные системы.&nbsp;Труды Международной научно-практической конференции. Воронеж, 2025.  С. 243-247.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw81421073">
+<td align=center valign=top class="select-tr-left"><a name="x81421073"></a>
+<font color=#00008f><b>24.</b></font><br><input type=checkbox name="tid81421073" id="tid81421073"  onClick='if (this.checked) {RowSelect("arw81421073",1)} else {RowSelect("arw81421073",0)}'><div id="pdf_81421073" name="pdf_81421073"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=81421073"><b><span style="line-height:1.0;">АНАЛИЗ ЭФФЕКТИВНОСТИ РЕШЕНИЯ ОПТИМИЗАЦИОННЫХ ЗАДАЧ С ПОМОЩЬЮ ГЕНЕТИЧЕСКОГО И МУРАВЬИНОГО АЛГОРИТМОВ</span></b></a><br><font color=#00008f><i>Веников Д.И., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Управление программным инжинирингом.&nbsp;труды открытой Международной научно-практической конференции. Воронеж, 2025.  С. 49-53.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+1</td></tr>
+
+
+
+<tr valign=middle id="arw82867013">
+<td align=center valign=top class="select-tr-left"><a name="x82867013"></a>
+<font color=#00008f><b>25.</b></font><br><input type=checkbox name="tid82867013" id="tid82867013"  onClick='if (this.checked) {RowSelect("arw82867013",1)} else {RowSelect("arw82867013",0)}'><div id="pdf_82867013" name="pdf_82867013"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=82867013"><b><span style="line-height:1.0;">МОДЕЛИРОВАНИЕ ВЫПОЛНЕНИЯ СТОХАСТИЧЕСКОГО ПРОЕКТА В УСЛОВИЯХ КОРРЕКЦИИ РЕШЕНИЯ ЕГО ОТДЕЛЬНЫХ ЗАДАЧ</span></b></a><br><font color=#00008f><i>Дятчина А.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Актуальные проблемы прикладной математики, информатики и механики.&nbsp;cборник трудов Международной научной конференции. Воронеж, 2025.  С. 512-518.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw81421079">
+<td align=center valign=top class="select-tr-left"><a name="x81421079"></a>
+<font color=#00008f><b>26.</b></font><br><input type=checkbox name="tid81421079" id="tid81421079"  onClick='if (this.checked) {RowSelect("arw81421079",1)} else {RowSelect("arw81421079",0)}'><div id="pdf_81421079" name="pdf_81421079"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=81421079"><b><span style="line-height:1.0;">РАЗРАБОТКА ИНСТРУМЕНТА МОНИТОРИНГА АКТУАЛЬНОСТИ ПОЛИСА ОСАГО У ТРАНСПОРТНЫХ СРЕДСТВ НА ДОРОЖНОМ УЧАСТКЕ</span></b></a><br><font color=#00008f><i>Родионов В.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Управление программным инжинирингом.&nbsp;труды открытой Международной научно-практической конференции. Воронеж, 2025.  С. 53-56.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw81421084">
+<td align=center valign=top class="select-tr-left"><a name="x81421084"></a>
+<font color=#00008f><b>27.</b></font><br><input type=checkbox name="tid81421084" id="tid81421084"  onClick='if (this.checked) {RowSelect("arw81421084",1)} else {RowSelect("arw81421084",0)}'><div id="pdf_81421084" name="pdf_81421084"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=81421084"><b><span style="line-height:1.0;">ФОРМАЛИЗАЦИЯ ЗАДАЧИ СОСТАВЛЕНИЯ РАСПИСАНИЯ УЧЕБНЫХ ЗАНЯТИЙ В ВУЗЕ</span></b></a><br><font color=#00008f><i>Сторожева Д.И., Сащенко Д.Л., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Управление программным инжинирингом.&nbsp;труды открытой Международной научно-практической конференции. Воронеж, 2025.  С. 57-61.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+2</td></tr>
+
+
+
+<tr valign=middle id="arw80512943">
+<td align=center valign=top class="select-tr-left"><a name="x80512943"></a>
+<font color=#00008f><b>28.</b></font><br><input type=checkbox name="tid80512943" id="tid80512943"  onClick='if (this.checked) {RowSelect("arw80512943",1)} else {RowSelect("arw80512943",0)}'><div id="pdf_80512943" name="pdf_80512943"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=80512943"><b><span style="line-height:1.0;">АНАЛИЗ ВЛИЯНИЯ КОРРЕКЦИИ ВЫПОЛНЕНИЯ ЗАДАЧ И ИХ ИСПОЛНИТЕЛЕЙ НА ВРЕМЕННЫЕ ХАРАКТЕРИСТИКИ ДЛИТЕЛЬНОСТИ СТОХАСТИЧЕСКОГО ПРОЕКТА</span></b></a><br><font color=#00008f><i>Олейникова С.А., Дятчина А.В.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Оптимизация и моделирование в автоматизированных системах.&nbsp;Труды Международной молодежной научной школы. Воронеж, 2025.  С. 79-84.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+1</td></tr>
+
+
+
+<tr valign=middle id="arw82627450">
+<td align=center valign=top class="select-tr-left"><a name="x82627450"></a>
+<font color=#00008f><b>29.</b></font><br><input type=checkbox name="tid82627450" id="tid82627450"  onClick='if (this.checked) {RowSelect("arw82627450",1)} else {RowSelect("arw82627450",0)}'><div id="pdf_82627450" name="pdf_82627450"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=82627450"><b><span style="line-height:1.0;">АЛГОРИТМ РЕШЕНИЯ ЗАДАЧИ ОРГАНИЗАЦИИ РАБОТ В IT-КОМПАНИИ</span></b></a><br><font color=#00008f><i>Дятчина А.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Интеллектуальные информационные системы.&nbsp;Труды Международной научно-практической конференции. Воронеж, 2025.  С. 84-88.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw80425079">
+<td align=center valign=top class="select-tr-left"><a name="x80425079"></a>
+<font color=#00008f><b>30.</b></font><br><input type=checkbox name="tid80425079" id="tid80425079"  onClick='if (this.checked) {RowSelect("arw80425079",1)} else {RowSelect("arw80425079",0)}'><div id="pdf_80425079" name="pdf_80425079"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=80425079"><b><span style="line-height:1.0;">ОСОБЕННОСТИ ФОРМАЛИЗАЦИИ ПРОЦЕССА УПРАВЛЕНИЯ НА ДИСКРЕТНОЙ НЕРАВНОМЕРНОЙ ШКАЛЕ В УСЛОВИЯХ НЕРЕГЛАМЕНТИРОВАННЫХ СТОХАСТИЧЕСКИХ ВНЕШНИХ ВОЗДЕЙСТВИЙ</span></b></a><br><font color=#00008f><i>Олейникова С.А., Коптелова А.С., Выскуб В.Г.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=80425071">Системы управления и информационные технологии</a>. 
+2025. <a href="/contents.asp?id=80425071&selid=80425079">№&nbsp;1&nbsp;(99)</a>.  С. 40-43.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw82375306">
+<td align=center valign=top class="select-tr-left"><a name="x82375306"></a>
+<font color=#00008f><b>31.</b></font><br><input type=checkbox name="tid82375306" id="tid82375306"  onClick='if (this.checked) {RowSelect("arw82375306",1)} else {RowSelect("arw82375306",0)}'><div id="pdf_82375306" name="pdf_82375306"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=82375306"><b><span style="line-height:1.0;">МАТЕМАТИЧЕСКАЯ МОДЕЛЬ ОЦЕНКИ СРОКОВ IT-ПРОЕКТА И ЕГО ОТДЕЛЬНЫХ ЗАДАЧ</span></b></a><br><font color=#00008f><i>Олейникова С.А., Дятчина А.В., Аралов М.Н.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=82375305">Системы управления и информационные технологии</a>. 
+2025. <a href="/contents.asp?id=82375305&selid=82375306">№&nbsp;2&nbsp;(100)</a>.  С. 4-7.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw82390930">
+<td align=center valign=top class="select-tr-left"><a name="x82390930"></a>
+<font color=#00008f><b>32.</b></font><br><input type=checkbox name="tid82390930" id="tid82390930"  onClick='if (this.checked) {RowSelect("arw82390930",1)} else {RowSelect("arw82390930",0)}'><div id="pdf_82390930" name="pdf_82390930"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=82390930"><b><span style="line-height:1.0;">АЛГОРИТМ РЕШЕНИЯ ЗАДАЧИ ВЫБОРА УПРАВЛЯЮЩЕГО ВОЗДЕЙСТВИЯ ДЛЯ ОДНОЙ ЗАДАЧИ УПРАВЛЕНИЯ</span></b></a><br><font color=#00008f><i>Олейникова С.А., Коптелова А.С.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=82390921">Системы управления и информационные технологии</a>. 
+2025. <a href="/contents.asp?id=82390921&selid=82390930">№&nbsp;2-1&nbsp;(100)</a>.  С. 50-54.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw80485646">
+<td align=center valign=top class="select-tr-left"><a name="x80485646"></a>
+<font color=#00008f><b>33.</b></font><br><input type=checkbox name="tid80485646" id="tid80485646"  onClick='if (this.checked) {RowSelect("arw80485646",1)} else {RowSelect("arw80485646",0)}'><div id="pdf_80485646" name="pdf_80485646"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=80485646"><b><span style="line-height:1.0;">АНАЛИЗ СХОДИМОСТИ И УСТОЙЧИВОСТИ АЛГОРИТМА ГЛУБОКОГО ОБУЧЕНИЯ С ПОДКРЕПЛЕНИЕМ ИСПОЛНИТЕЛЬ-КРИТИК A2C</span></b></a><br><font color=#00008f><i>Кашко В.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=80485644">Вестник Воронежского государственного технического университета</a>. 
+2025. Т. 21. <a href="/contents.asp?id=80485644&selid=80485646">№&nbsp;1</a>.  С. 12-19.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+1</td></tr>
+
+
+
+<tr valign=middle id="arw83001140">
+<td align=center valign=top class="select-tr-left"><a name="x83001140"></a>
+<font color=#00008f><b>34.</b></font><br><input type=checkbox name="tid83001140" id="tid83001140"  onClick='if (this.checked) {RowSelect("arw83001140",1)} else {RowSelect("arw83001140",0)}'><div id="pdf_83001140" name="pdf_83001140"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=83001140"><b><span style="line-height:1.0;">ОБЩИЙ АЛГОРИТМ ЛИКВИДАЦИИ КРИТИЧЕСКИХ СОСТОЯНИЙ ДЛЯ РЕШЕНИЯ ЗАДАЧИ УПРАВЛЕНИЯ РЕАЛЬНЫМ ШАГАЮЩИМ РОБОТОМ НА ОСНОВЕ МЕТОДОВ ГЛУБОКОГО ОБУЧЕНИЯ С ПОДКРЕПЛЕНИЕМ</span></b></a><br><font color=#00008f><i>Кашко В.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=83001131">Программные системы и вычислительные методы</a>. 
+2025. <a href="/contents.asp?id=83001131&selid=83001140">№&nbsp;3</a>.  С. 103-114.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+2</td></tr>
+
+
+
+<tr valign=middle id="arw82304307">
+<td align=center valign=top class="select-tr-left"><a name="x82304307"></a>
+<font color=#00008f><b>35.</b></font><br><input type=checkbox name="tid82304307" id="tid82304307"  onClick='if (this.checked) {RowSelect("arw82304307",1)} else {RowSelect("arw82304307",0)}'><div id="pdf_82304307" name="pdf_82304307"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=82304307"><b><span style="line-height:1.0;">ВЛИЯНИЕ DROPOUT РЕГУЛЯРИЗАЦИИ ГЛУБОКОЙ СЕТИ НА СХОДИМОСТЬ И УСТОЙЧИВОСТЬ АЛГОРИТМА ГРАДИЕНТА СТРАТЕГИИ ADVANTAGE ACTOR CRITIC (A2C)</span></b></a><br><font color=#00008f><i>Кашко В.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=82304292">Вестник Пензенского государственного университета</a>. 
+2025. <a href="/contents.asp?id=82304292&selid=82304307">№&nbsp;1&nbsp;(49)</a>.  С. 62-65.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+1</td></tr>
+
+
+
+<tr valign=middle id="arw82304314">
+<td align=center valign=top class="select-tr-left"><a name="x82304314"></a>
+<font color=#00008f><b>36.</b></font><br><input type=checkbox name="tid82304314" id="tid82304314"  onClick='if (this.checked) {RowSelect("arw82304314",1)} else {RowSelect("arw82304314",0)}'><div id="pdf_82304314" name="pdf_82304314"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=82304314"><b><span style="line-height:1.0;">МОДЕЛИРОВАНИЕ И АНАЛИЗ ДЛИТЕЛЬНОСТИ СТОХАСТИЧЕСКОГО ПРОЕКТА</span></b></a><br><font color=#00008f><i>Олейникова С.А., Дятчина А.В.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=82304292">Вестник Пензенского государственного университета</a>. 
+2025. <a href="/contents.asp?id=82304292&selid=82304314">№&nbsp;1&nbsp;(49)</a>.  С. 98-101.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+2</td></tr>
+
+
+
+<tr valign=middle id="arw80541610">
+<td align=center valign=top class="select-tr-left"><a name="x80541610"></a>
+<font color=#00008f><b>37.</b></font><br><input type=checkbox name="tid80541610" id="tid80541610"  onClick='if (this.checked) {RowSelect("arw80541610",1)} else {RowSelect("arw80541610",0)}'><div id="pdf_80541610" name="pdf_80541610"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=80541610"><b><span style="line-height:1.0;">СТРУКТУРА ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ ДЛЯ УПРАВЛЕНИЯ ДЕЯТЕЛЬНОСТЬЮ IT-КОМПАНИИ</span></b></a><br><font color=#00008f><i>Олейникова С.А., Дятчина А.В., Политов В.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=80541587">Моделирование, оптимизация и информационные технологии</a>. 
+2025. Т. 13. <a href="/contents.asp?id=80541587&selid=80541610">№&nbsp;1&nbsp;(48)</a>. 
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw84019951">
+<td align=center valign=top class="select-tr-left"><a name="x84019951"></a>
+<font color=#00008f><b>38.</b></font><br><input type=checkbox name="tid84019951" id="tid84019951"  onClick='if (this.checked) {RowSelect("arw84019951",1)} else {RowSelect("arw84019951",0)}'><div id="pdf_84019951" name="pdf_84019951"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=84019951"><b><span style="line-height:1.0;">FORMULATION OF A CONTROL PROBLEM ON A DISCRETE UNEVEN SCALE UNDER CONDITIONS OF IRREGULAR STOCHASTIC EXTERNAL INFLUENCES</span></b></a><br><font color=#00008f><i>Oleinikova S., Koptelova A., Zaslavskaya O., Redkin Yu., Rahman P., Sorokin S., Kravets O.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=84019950">International Journal on Information Technologies and Security</a>. 
+2025. Т. 17. <a href="/contents.asp?id=84019950&selid=84019951">№&nbsp;2</a>.  С. 57-64.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw67985016">
+<td align=center valign=top class="select-tr-left"><a name="x67985016"></a>
+<font color=#00008f><b>39.</b></font><br><input type=checkbox name="tid67985016" id="tid67985016"  onClick='if (this.checked) {RowSelect("arw67985016",1)} else {RowSelect("arw67985016",0)}'><div id="pdf_67985016" name="pdf_67985016"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=67985016"><b><span style="line-height:1.0;">ОПТИМИЗАЦИЯ РАСПРЕДЕЛЕНИЯ ИСПОЛНИТЕЛЕЙ ПО РАБОТАМ В МНОГОСТАДИЙНЫХ СТОХАСТИЧЕСКИХ СИСТЕМАХ</span></b></a><br><font color=#00008f><i>Дятчина А.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+Свидетельство о регистрации программы для ЭВМ RU&nbsp;2024663794, 11.06.2024.
+ Заявка&nbsp;№&nbsp;2024662812&nbsp;от&nbsp;04.06.2024.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw67985436">
+<td align=center valign=top class="select-tr-left"><a name="x67985436"></a>
+<font color=#00008f><b>40.</b></font><br><input type=checkbox name="tid67985436" id="tid67985436"  onClick='if (this.checked) {RowSelect("arw67985436",1)} else {RowSelect("arw67985436",0)}'><div id="pdf_67985436" name="pdf_67985436"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=67985436"><b><span style="line-height:1.0;">СЕРВИС ДЛЯ ФОРМИРОВАНИЯ И ПРОСМОТРА РАСПИСАНИЯ УЧЕБНЫХ ЗАНЯТИЙ ВУЗА</span></b></a><br><font color=#00008f><i>Сащенко Д.Л., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+Свидетельство о регистрации программы для ЭВМ RU&nbsp;2024664212, 18.06.2024.
+ Заявка&nbsp;№&nbsp;2024662832&nbsp;от&nbsp;04.06.2024.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw75073045">
+<td align=center valign=top class="select-tr-left"><a name="x75073045"></a>
+<font color=#00008f><b>41.</b></font><br><input type=checkbox name="tid75073045" id="tid75073045"  onClick='if (this.checked) {RowSelect("arw75073045",1)} else {RowSelect("arw75073045",0)}'><div id="pdf_75073045" name="pdf_75073045"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=75073045"><b><span style="line-height:1.0;">СОВРЕМЕННЫЕ МЕТОДЫ ПРОЕКТИРОВАНИЯ РАСПРЕДЕЛЕННЫХ СИСТЕМ</span></b></a><br><font color=#00008f><i>Олейникова С.А., Голиков А.А.</i></font><br>
+<font color=#00008f>
+
+учебное пособие /  Воронеж, 2024. 
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw68616896">
+<td align=center valign=top class="select-tr-left"><a name="x68616896"></a>
+<font color=#00008f><b>42.</b></font><br><input type=checkbox name="tid68616896" id="tid68616896"  onClick='if (this.checked) {RowSelect("arw68616896",1)} else {RowSelect("arw68616896",0)}'><div id="pdf_68616896" name="pdf_68616896"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=68616896"><b><span style="line-height:1.0;">АЛГОРИТМ ВЫБОРА ХОДА ИНТЕЛЛЕКТУАЛЬНОГО ШАХМАТНОГО БОТА НА БАЗЕ АППАРАТА ИСКУССТВЕННЫХ НЕЙРОННЫХ СЕТЕЙ</span></b></a><br><font color=#00008f><i>Сапрыгин Н.А., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Научная опора Воронежской области.&nbsp;Сборник трудов победителей конкурса научно-исследовательских работ студентов и аспирантов ВГТУ по приоритетным направлениям развития науки и технологий. Воронеж, 2024.  С. 13-16.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw69166464">
+<td align=center valign=top class="select-tr-left"><a name="x69166464"></a>
+<font color=#00008f><b>43.</b></font><br><input type=checkbox name="tid69166464" id="tid69166464"  onClick='if (this.checked) {RowSelect("arw69166464",1)} else {RowSelect("arw69166464",0)}'><div id="pdf_69166464" name="pdf_69166464"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=69166464"><b><span style="line-height:1.0;">МАТЕМАТИЧЕСКОЕ ОБЕСПЕЧЕНИЕ ДЛЯ РЕШЕНИЯ ЗАДАЧИ ПЛАНИРОВАНИЯ ДЕЙСТВИЙ БИЛЛИНГОВОЙ КОМПАНИИ</span></b></a><br><font color=#00008f><i>Маликов С.А., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Оптимизация и моделирование в автоматизированных системах.&nbsp;труды Международной молодежной научной школы. Воронеж, 2024.  С. 169-171.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw69166474">
+<td align=center valign=top class="select-tr-left"><a name="x69166474"></a>
+<font color=#00008f><b>44.</b></font><br><input type=checkbox name="tid69166474" id="tid69166474"  onClick='if (this.checked) {RowSelect("arw69166474",1)} else {RowSelect("arw69166474",0)}'><div id="pdf_69166474" name="pdf_69166474"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=69166474"><b><span style="line-height:1.0;">ПРОГНОЗИРОВАНИЕ ПОТОКА КЛИЕНТОВ ГОРОДСКОГО АРЕНДНОГО ТРАНСПОРТА С ПОМОЩЬЮ МЕТОДОВ МАШИННОГО ОБУЧЕНИЯ</span></b></a><br><font color=#00008f><i>Малюгин А.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Оптимизация и моделирование в автоматизированных системах.&nbsp;труды Международной молодежной научной школы. Воронеж, 2024.  С. 172-175.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw68616941">
+<td align=center valign=top class="select-tr-left"><a name="x68616941"></a>
+<font color=#00008f><b>45.</b></font><br><input type=checkbox name="tid68616941" id="tid68616941"  onClick='if (this.checked) {RowSelect("arw68616941",1)} else {RowSelect("arw68616941",0)}'><div id="pdf_68616941" name="pdf_68616941"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=68616941"><b><span style="line-height:1.0;">ОЦЕНКА СТОХАСТИЧЕСКИХ ХАРАКТЕРИСТИК ОТДЕЛЬНЫХ РАБОТ В IT-ПРОЕКТАХ</span></b></a><br><font color=#00008f><i>Дятчина А.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Научная опора Воронежской области.&nbsp;Сборник трудов победителей конкурса научно-исследовательских работ студентов и аспирантов ВГТУ по приоритетным направлениям развития науки и технологий. Воронеж, 2024.  С. 188-191.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+3</td></tr>
+
+
+
+<tr valign=middle id="arw73157100">
+<td align=center valign=top class="select-tr-left"><a name="x73157100"></a>
+<font color=#00008f><b>46.</b></font><br><input type=checkbox name="tid73157100" id="tid73157100"  onClick='if (this.checked) {RowSelect("arw73157100",1)} else {RowSelect("arw73157100",0)}'><div id="pdf_73157100" name="pdf_73157100"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=73157100"><b><span style="line-height:1.0;">ПРИМЕНЕНИЕ МЕТОДОВ ОБУЧЕНИЯ С ПОДКРЕПЛЕНИЕМ ДЛЯ РЕАЛИЗАЦИИ ДВИЖЕНИЯ ШАГАЮЩИХ РОБОТОВ</span></b></a><br><font color=#00008f><i>Кашко В.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Современные информационные технологии. Теория и практика.&nbsp;Материалы VI Всероссийской научно-практической конференции: В 2-х частях. Череповец, 2024.  С. 256-262.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+1</td></tr>
+
+
+
+<tr valign=middle id="arw68616974">
+<td align=center valign=top class="select-tr-left"><a name="x68616974"></a>
+<font color=#00008f><b>47.</b></font><br><input type=checkbox name="tid68616974" id="tid68616974"  onClick='if (this.checked) {RowSelect("arw68616974",1)} else {RowSelect("arw68616974",0)}'><div id="pdf_68616974" name="pdf_68616974"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=68616974"><b><span style="line-height:1.0;">РЕАЛИЗАЦИЯ ЕДИНОГО СЕРВИСА ДЛЯ ПРОСМОТРА РАСПИСАНИЯ УЧЕБНЫХ ЗАНЯТИЙ В РАЗНЫХ ВЫСШИХ УЧЕБНЫХ ЗАВЕДЕНИЯХ</span></b></a><br><font color=#00008f><i>Сащенко Д.Л., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Научная опора Воронежской области.&nbsp;Сборник трудов победителей конкурса научно-исследовательских работ студентов и аспирантов ВГТУ по приоритетным направлениям развития науки и технологий. Воронеж, 2024.  С. 313-316.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw65989997">
+<td align=center valign=top class="select-tr-left"><a name="x65989997"></a>
+<font color=#00008f><b>48.</b></font><br><input type=checkbox name="tid65989997" id="tid65989997"  onClick='if (this.checked) {RowSelect("arw65989997",1)} else {RowSelect("arw65989997",0)}'><div id="pdf_65989997" name="pdf_65989997"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=65989997"><b><span style="line-height:1.0;">FORMALIZATION OF THE TASK OF CONTROLLING THE MOVEMENT OF A WALKING ROBOT</span></b></a><br><font color=#00008f><i>Kashko V.V., Oleinikova S.A.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Антропоцентрические науки в образовании: вызовы, трансформации, ресурсы.&nbsp;Сборник научных статей международного форума профессионального образования. Воронеж, 2024.  С. 342-345.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+1</td></tr>
+
+
+
+<tr valign=middle id="arw67865501">
+<td align=center valign=top class="select-tr-left"><a name="x67865501"></a>
+<font color=#00008f><b>49.</b></font><br><input type=checkbox name="tid67865501" id="tid67865501"  onClick='if (this.checked) {RowSelect("arw67865501",1)} else {RowSelect("arw67865501",0)}'><div id="pdf_67865501" name="pdf_67865501"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=67865501"><b><span style="line-height:1.0;">ПРОБЛЕМЫ ИНТЕГРАЦИИ СОЦИАЛЬНЫХ МЕДИА В ЧАТ-ПРИЛОЖЕНИЕ</span></b></a><br><font color=#00008f><i>Мордвинкина О.С., Олейникова С.А., Малиновкин В.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Интеллектуальные информационные системы.&nbsp;труды Международной научно-практической конференции, посвященной 40-летию кафедры САПРИС. Воронеж, 2024.  С. 4-8.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw67211712">
+<td align=center valign=top class="select-tr-left"><a name="x67211712"></a>
+<font color=#00008f><b>50.</b></font><br><input type=checkbox name="tid67211712" id="tid67211712"  onClick='if (this.checked) {RowSelect("arw67211712",1)} else {RowSelect("arw67211712",0)}'><div id="pdf_67211712" name="pdf_67211712"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=67211712"><b><span style="line-height:1.0;">РАЗРАБОТКА ИНТЕЛЛЕКТУАЛЬНОГО БОТА ДЛЯ ПОЗИЦИОННЫХ ИГР НА БАЗЕ АППАРАТА ИСКУССТВЕННЫХ НЕЙРОННЫХ СЕТЕЙ</span></b></a><br><font color=#00008f><i>Сапрыгин Н.А., Олейникова С.А., Недикова Т.Н.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=67211697">Системы управления и информационные технологии</a>. 
+2024. <a href="/contents.asp?id=67211697&selid=67211712">№&nbsp;2&nbsp;(96)</a>.  С. 67-71.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw75137384">
+<td align=center valign=top class="select-tr-left"><a name="x75137384"></a>
+<font color=#00008f><b>51.</b></font><br><input type=checkbox name="tid75137384" id="tid75137384"  onClick='if (this.checked) {RowSelect("arw75137384",1)} else {RowSelect("arw75137384",0)}'><div id="pdf_75137384" name="pdf_75137384"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=75137384"><b><span style="line-height:1.0;">МОДЕЛЬ УПРАВЛЕНИЯ IT-ПРОЕКТОМ С ВОЗМОЖНОЙ ПОСЛЕДУЮЩЕЙ КОРРЕКЦИЕЙ ОТДЕЛЬНЫХ ЗАДАЧ</span></b></a><br><font color=#00008f><i>Дятчина А.В., Олейникова С.А., Акинин А.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=75137367">Системы управления и информационные технологии</a>. 
+2024. <a href="/contents.asp?id=75137367&selid=75137384">№&nbsp;4&nbsp;(98)</a>.  С. 85-88.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw64008475">
+<td align=center valign=top class="select-tr-left"><a name="x64008475"></a>
+<font color=#00008f><b>52.</b></font><br><input type=checkbox name="tid64008475" id="tid64008475"  onClick='if (this.checked) {RowSelect("arw64008475",1)} else {RowSelect("arw64008475",0)}'><div id="pdf_64008475" name="pdf_64008475"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=64008475"><b><span style="line-height:1.0;">РАЗРАБОТКА АЛГОРИТМОВ ДЛЯ ЭФФЕКТИВНОГО РАСПРЕДЕЛЕНИЯ РЕСУРСОВ В ОБЛАЧНОЙ СРЕДЕ</span></b></a><br><font color=#00008f><i>Олейникова С.А., Капустин Н.С., Евсюков Н.Э.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=64008459">Вестник Воронежского государственного технического университета</a>. 
+2024. Т. 20. <a href="/contents.asp?id=64008459&selid=64008475">№&nbsp;1</a>.  С. 33-38.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+1</td></tr>
+
+
+
+<tr valign=middle id="arw67875905">
+<td align=center valign=top class="select-tr-left"><a name="x67875905"></a>
+<font color=#00008f><b>53.</b></font><br><input type=checkbox name="tid67875905" id="tid67875905"  onClick='if (this.checked) {RowSelect("arw67875905",1)} else {RowSelect("arw67875905",0)}'><div id="pdf_67875905" name="pdf_67875905"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=67875905"><b><span style="line-height:1.0;">РАЗРАБОТКА УНИВЕРСАЛЬНОГО СЕРВИСА ДЛЯ ПРОСМОТРА СТУДЕНЧЕСКОГО РАСПИСАНИЯ РАЗЛИЧНЫХ УНИВЕРСИТЕТОВ</span></b></a><br><font color=#00008f><i>Сащенко Д.Л., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=67875898">Вестник Воронежского государственного технического университета</a>. 
+2024. Т. 20. <a href="/contents.asp?id=67875898&selid=67875905">№&nbsp;2</a>.  С. 39-47.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+1</td></tr>
+
+
+
+<tr valign=middle id="arw69525846">
+<td align=center valign=top class="select-tr-left"><a name="x69525846"></a>
+<font color=#00008f><b>54.</b></font><br><input type=checkbox name="tid69525846" id="tid69525846"  onClick='if (this.checked) {RowSelect("arw69525846",1)} else {RowSelect("arw69525846",0)}'><div id="pdf_69525846" name="pdf_69525846"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=69525846"><b><span style="line-height:1.0;">АНАЛИЗ ПРИМЕНЕНИЯ ПАРАМЕТРИЧЕСКИХ ФУНКЦИЙ ВОЗНАГРАЖДЕНИЯ В АЛГОРИТМАХ ОБУЧЕНИЯ С ПОДКРЕПЛЕНИЕМ</span></b></a><br><font color=#00008f><i>Кашко В.В., Олейникова С.А., Акинина Ю.С.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=69525831">Вестник Воронежского государственного технического университета</a>. 
+2024. Т. 20. <a href="/contents.asp?id=69525831&selid=69525846">№&nbsp;3</a>.  С. 37-43.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw67222213">
+<td align=center valign=top class="select-tr-left"><a name="x67222213"></a>
+<font color=#00008f><b>55.</b></font><br><input type=checkbox name="tid67222213" id="tid67222213"  onClick='if (this.checked) {RowSelect("arw67222213",1)} else {RowSelect("arw67222213",0)}'><div id="pdf_67222213" name="pdf_67222213"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=67222213"><b><span style="line-height:1.0;">РАЗРАБОТКА СИСТЕМЫ ИМИТАЦИОННОГО МОДЕЛИРОВАНИЯ ДЛЯ ОЦЕНКИ ВЕРОЯТНОСТНО-ВРЕМЕННЫХ ХАРАКТЕРИСТИК ПРОЕКТОВ</span></b></a><br><font color=#00008f><i>Селищев И.А., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=67222201">Информационные технологии моделирования и управления</a>. 
+2024. Т. 136. <a href="/contents.asp?id=67222201&selid=67222213">№&nbsp;2</a>.  С. 137-142.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw67327701">
+<td align=center valign=top class="select-tr-left"><a name="x67327701"></a>
+<font color=#00008f><b>56.</b></font><br><input type=checkbox name="tid67327701" id="tid67327701"  onClick='if (this.checked) {RowSelect("arw67327701",1)} else {RowSelect("arw67327701",0)}'><div id="pdf_67327701" name="pdf_67327701"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=67327701"><b><span style="line-height:1.0;">РАЗРАБОТКА АЛГОРИТМА РЕКОМЕНДАЦИЙ В СОЦИАЛЬНОЙ СЕТИ</span></b></a><br><font color=#00008f><i>Данкин Н.Р., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=67327694">Экономика и менеджмент систем управления</a>. 
+2024. <a href="/contents.asp?id=67327694&selid=67327701">№&nbsp;2&nbsp;(52)</a>.  С. 48-54.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw65474474">
+<td align=center valign=top class="select-tr-left"><a name="x65474474"></a>
+<font color=#00008f><b>57.</b></font><br><input type=checkbox name="tid65474474" id="tid65474474"  onClick='if (this.checked) {RowSelect("arw65474474",1)} else {RowSelect("arw65474474",0)}'><div id="pdf_65474474" name="pdf_65474474"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=65474474"><b><span style="line-height:1.0;">МАТЕМАТИЧЕСКАЯ МОДЕЛЬ УНИВЕРСАЛЬНОЙ СИСТЕМЫ УПРАВЛЕНИЯ ШАГАЮЩИМ РОБОТОМ НА ОСНОВЕ МЕТОДОВ ОБУЧЕНИЯ С ПОДКРЕПЛЕНИЕМ</span></b></a><br><font color=#00008f><i>Кашко В.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=65474459">Моделирование, оптимизация и информационные технологии</a>. 
+2024. Т. 12. <a href="/contents.asp?id=65474459&selid=65474474">№&nbsp;1&nbsp;(44)</a>.  С. 12.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+4</td></tr>
+
+
+
+<tr valign=middle id="arw79090649">
+<td align=center valign=top class="select-tr-left"><a name="x79090649"></a>
+<font color=#00008f><b>58.</b></font><br><input type=checkbox name="tid79090649" id="tid79090649"  onClick='if (this.checked) {RowSelect("arw79090649",1)} else {RowSelect("arw79090649",0)}'><div id="pdf_79090649" name="pdf_79090649"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=79090649"><b><span style="line-height:1.0;">МЕТОД РЕШЕНИЯ ЗАДАЧИ ПЛАНИРОВАНИЯ РАБОТ В IT-ПРОЕКТЕ И НАЗНАЧЕНИЯ ИМ СПЕЦИАЛИСТОВ</span></b></a><br><font color=#00008f><i>Дятчина А.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=79090635">Моделирование, оптимизация и информационные технологии</a>. 
+2024. Т. 12. <a href="/contents.asp?id=79090635&selid=79090649">№&nbsp;4&nbsp;(47)</a>. 
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+5</td></tr>
+
+
+
+<tr valign=middle id="arw70854559">
+<td align=center valign=top class="select-tr-left"><a name="x70854559"></a>
+<font color=#00008f><b>59.</b></font><br><input type=checkbox name="tid70854559" id="tid70854559"  onClick='if (this.checked) {RowSelect("arw70854559",1)} else {RowSelect("arw70854559",0)}'><div id="pdf_70854559" name="pdf_70854559"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=70854559"><b><span style="line-height:1.0;">АНАЛИЗ МЕТОДОВ ОБУЧЕНИЯ С ПОДКРЕПЛЕНИЕМ ДЛЯ УПРАВЛЕНИЯ РОБОТИЗИРОВАННЫМИ СИСТЕМАМИ</span></b></a><br><font color=#00008f><i>Кашко В.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=70854520">Инновационные технологии: теория, инструменты, практика</a>. 
+2024. Т. 1.  С. 133-140.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+2</td></tr>
+
+
+
+<tr valign=middle id="arw75151916">
+<td align=center valign=top class="select-tr-left"><a name="x75151916"></a>
+<font color=#00008f><b>60.</b></font><br><input type=checkbox name="tid75151916" id="tid75151916"  onClick='if (this.checked) {RowSelect("arw75151916",1)} else {RowSelect("arw75151916",0)}'><div id="pdf_75151916" name="pdf_75151916"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=75151916"><b><span style="line-height:1.0;">ЭФФЕКТИВНЫЕ СТРАТЕГИИ УПРАВЛЕНИЯ ИНФОРМАЦИОННЫМ ШУМОМ В ЧАТ-ПРИЛОЖЕНИЯХ</span></b></a><br><font color=#00008f><i>Мордвинкина О.С., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=75151911">Информационные технологии в строительных, социальных и экономических системах</a>. 
+2024. <a href="/contents.asp?id=75151911&selid=75151916">№&nbsp;3-4&nbsp;(33-34)</a>.  С. 24-29.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw78622611">
+<td align=center valign=top class="select-tr-left"><a name="x78622611"></a>
+<font color=#00008f><b>61.</b></font><br><input type=checkbox name="tid78622611" id="tid78622611"  onClick='if (this.checked) {RowSelect("arw78622611",1)} else {RowSelect("arw78622611",0)}'><div id="pdf_78622611" name="pdf_78622611"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=78622611"><b><span style="line-height:1.0;">СРАВНИТЕЛЬНЫЙ АНАЛИЗ ЭВОЛЮЦИОННЫХ АЛГОРИТМОВ РЕШЕНИЯ ЗАДАЧИ ПЛАНИРОВАНИЯ IT-ПРОЕКТОВ</span></b></a><br><font color=#00008f><i>Олейникова С.А., Дятчина А.В.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=78622598">Проектное управление в строительстве</a>. 
+2024. <a href="/contents.asp?id=78622598&selid=78622611">№&nbsp;2&nbsp;(31)</a>.  С. 100-106.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw54200682">
+<td align=center valign=top class="select-tr-left"><a name="x54200682"></a>
+<font color=#00008f><b>62.</b></font><br><input type=checkbox name="tid54200682" id="tid54200682"  onClick='if (this.checked) {RowSelect("arw54200682",1)} else {RowSelect("arw54200682",0)}'><div id="pdf_54200682" name="pdf_54200682"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=54200682"><b><span style="line-height:1.0;">ИНТЕЛЛЕКТУАЛЬНАЯ СИСТЕМА ПОДДЕРЖКИ ПРИНЯТИЯ РЕШЕНИЙ НА БАЗЕ АППАРАТА ИСКУССТВЕННЫХ НЕЙРОННЫХ СЕТЕЙ</span></b></a><br><font color=#00008f><i>Кашко В.В., Гребенникова Н.И., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+Свидетельство о регистрации программы для ЭВМ RU&nbsp;2023665763, 20.07.2023.
+ Заявка&nbsp;№&nbsp;2023664609&nbsp;от&nbsp;02.07.2023.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw54924542">
+<td align=center valign=top class="select-tr-left"><a name="x54924542"></a>
+<font color=#00008f><b>63.</b></font><br><input type=checkbox name="tid54924542" id="tid54924542"  onClick='if (this.checked) {RowSelect("arw54924542",1)} else {RowSelect("arw54924542",0)}'><div id="pdf_54924542" name="pdf_54924542"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=54924542"><b><span style="line-height:1.0;">МАТЕМАТИЧЕСКИЕ МОДЕЛИ И МЕТОДЫ ОПТИМИЗАЦИИ</span></b></a><br><font color=#00008f><i>Олейникова С.А., Недикова Т.Н., Бордюжа О.Л., Макаренко Ф.В., Черкасов О.Н.</i></font><br>
+<font color=#00008f>
+
+Практикум /  Воронеж, 2023. 
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+3</td></tr>
+
+
+
+<tr valign=middle id="arw53760019">
+<td align=center valign=top class="select-tr-left"><a name="x53760019"></a>
+<font color=#00008f><b>64.</b></font><br><input type=checkbox name="tid53760019" id="tid53760019"  onClick='if (this.checked) {RowSelect("arw53760019",1)} else {RowSelect("arw53760019",0)}'><div id="pdf_53760019" name="pdf_53760019"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=53760019"><b><span style="line-height:1.0;">РАЗРАБОТКА СТРУКТУРЫ БАЗЫ ДАННЫХ ДЛЯ ИНФОРМАЦИОННОЙ СИСТЕМЫ МОНИТОРИНГА И АНАЛИЗА ПОКАЗАТЕЛЕЙ ПРИБОРОВ УЧЕТА В ЭНЕРГЕТИЧЕСКОЙ КОМПАНИИ</span></b></a><br><font color=#00008f><i>Бидненко К.А., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: ИНТЕЛЛЕКТУАЛЬНЫЕ ИНФОРМАЦИОННЫЕ СИСТЕМЫ.&nbsp;труды Международной научно-практической конференции. Воронеж, 2023.  С. 107-110.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw54932509">
+<td align=center valign=top class="select-tr-left"><a name="x54932509"></a>
+<font color=#00008f><b>65.</b></font><br><input type=checkbox name="tid54932509" id="tid54932509"  onClick='if (this.checked) {RowSelect("arw54932509",1)} else {RowSelect("arw54932509",0)}'><div id="pdf_54932509" name="pdf_54932509"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=54932509"><b><span style="line-height:1.0;">ФОРМАЛИЗАЦИЯ МНОГОКРИТЕРИАЛЬНОЙ ЗАДАЧИ О НАЗНАЧЕНИЯХ С ВРЕМЕННЫМИ ОГРАНИЧЕНИЯМИ</span></b></a><br><font color=#00008f><i>Дятчина А.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Прикладная математика и информатика: современные исследования в области естественных и технических наук.&nbsp;Сборник материалов IX Международной научно-практической конференции (школы-семинара) молодых ученых. Тольятти, 2023.  С. 119-123.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+2</td></tr>
+
+
+
+<tr valign=middle id="arw72979773">
+<td align=center valign=top class="select-tr-left"><a name="x72979773"></a>
+<font color=#00008f><b>66.</b></font><br><input type=checkbox name="tid72979773" id="tid72979773"  onClick='if (this.checked) {RowSelect("arw72979773",1)} else {RowSelect("arw72979773",0)}'><div id="pdf_72979773" name="pdf_72979773"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=72979773"><b><span style="line-height:1.0;">ИМИТАЦИОННАЯ МОДЕЛЬ ДЛЯ ИССЛЕДОВАНИЯ ДЛИТЕЛЬНОСТИ ВЫПОЛНЕНИЯ РАБОТЫ В СЛУЧАЕ ЕЕ ВОЗМОЖНОГО ПОВТОРНОГО ВЫПОЛНЕНИЯ</span></b></a><br><font color=#00008f><i>Дятчина А.В., Олейникова С.А., Селищев И.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Математическое моделирование процессов и систем.&nbsp;Материалы XIII Международной молодежной научно-практической конференции. Стерлитамак, 2023.  С. 122-128.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+2</td></tr>
+
+
+
+<tr valign=middle id="arw54480485">
+<td align=center valign=top class="select-tr-left"><a name="x54480485"></a>
+<font color=#00008f><b>67.</b></font><br><input type=checkbox name="tid54480485" id="tid54480485"  onClick='if (this.checked) {RowSelect("arw54480485",1)} else {RowSelect("arw54480485",0)}'><div id="pdf_54480485" name="pdf_54480485"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=54480485"><b><span style="line-height:1.0;">ОПТИМИЗАЦИОННАЯ ЗАДАЧА ПЛАНИРОВАНИЯ ЗАГРУЗКИ РЕСУРСОВ ОБЛАЧНЫХ ВЫЧИСЛЕНИЙ</span></b></a><br><font color=#00008f><i>Евсюков Н.Э., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: НАУЧНАЯ ОПОРА ВОРОНЕЖСКОЙ ОБЛАСТИ.&nbsp;сборник трудов победителей конкурса научно-исследовательских работ студентов и аспирантов ВГТУ по приоритетным направлениям развития науки и технологий. Воронеж, 2023.  С. 159-161.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw54932524">
+<td align=center valign=top class="select-tr-left"><a name="x54932524"></a>
+<font color=#00008f><b>68.</b></font><br><input type=checkbox name="tid54932524" id="tid54932524"  onClick='if (this.checked) {RowSelect("arw54932524",1)} else {RowSelect("arw54932524",0)}'><div id="pdf_54932524" name="pdf_54932524"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=54932524"><b><span style="line-height:1.0;">МАТЕМАТИЧЕСКАЯ МОДЕЛЬ ЗАДАЧИ РАСПРЕДЕЛЕНИЯ РЕСУРСОВ ДЛЯ МНОГОСТАДИЙНЫХ СТОХАСТИЧЕСКИХ СИСТЕМ</span></b></a><br><font color=#00008f><i>Селищев И.А., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Прикладная математика и информатика: современные исследования в области естественных и технических наук.&nbsp;Сборник материалов IX Международной научно-практической конференции (школы-семинара) молодых ученых. Тольятти, 2023.  С. 185-189.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw54480497">
+<td align=center valign=top class="select-tr-left"><a name="x54480497"></a>
+<font color=#00008f><b>69.</b></font><br><input type=checkbox name="tid54480497" id="tid54480497"  onClick='if (this.checked) {RowSelect("arw54480497",1)} else {RowSelect("arw54480497",0)}'><div id="pdf_54480497" name="pdf_54480497"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=54480497"><b><span style="line-height:1.0;">ПРОГНОЗИРОВАНИЕ ПОТРЕБЛЕНИЯ ЭЛЕКТРОЭНЕРГИИ ДЛЯ ИНФОРМАЦИОННОЙ СИСТЕМЫ МОНИТОРИНГА И АНАЛИЗА ПОКАЗАТЕЛЕЙ ПРИБОРОВ УЧЕТА В ЭНЕРГЕТИЧЕСКОЙ КОМПАНИИ</span></b></a><br><font color=#00008f><i>Бидненко К.А., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: НАУЧНАЯ ОПОРА ВОРОНЕЖСКОЙ ОБЛАСТИ.&nbsp;сборник трудов победителей конкурса научно-исследовательских работ студентов и аспирантов ВГТУ по приоритетным направлениям развития науки и технологий. Воронеж, 2023.  С. 201-204.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw54480506">
+<td align=center valign=top class="select-tr-left"><a name="x54480506"></a>
+<font color=#00008f><b>70.</b></font><br><input type=checkbox name="tid54480506" id="tid54480506"  onClick='if (this.checked) {RowSelect("arw54480506",1)} else {RowSelect("arw54480506",0)}'><div id="pdf_54480506" name="pdf_54480506"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=54480506"><b><span style="line-height:1.0;">РАЗРАБОТКА КОНЦЕПТУАЛЬНОЙ МОДЕЛИ РЕКОМЕНДАТЕЛЬНОЙ СИСТЕМЫ ДЛЯ СОЦИАЛЬНОЙ СЕТИ</span></b></a><br><font color=#00008f><i>Данкин Н.Р., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: НАУЧНАЯ ОПОРА ВОРОНЕЖСКОЙ ОБЛАСТИ.&nbsp;сборник трудов победителей конкурса научно-исследовательских работ студентов и аспирантов ВГТУ по приоритетным направлениям развития науки и технологий. Воронеж, 2023.  С. 232-235.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw73661488">
+<td align=center valign=top class="select-tr-left"><a name="x73661488"></a>
+<font color=#00008f><b>71.</b></font><br><input type=checkbox name="tid73661488" id="tid73661488"  onClick='if (this.checked) {RowSelect("arw73661488",1)} else {RowSelect("arw73661488",0)}'><div id="pdf_73661488" name="pdf_73661488"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=73661488"><b><span style="line-height:1.0;">АНАЛИЗ МЕТОДОВ МАШИННОГО ОБУЧЕНИЯ ДЛЯ РАСПОЗНАВАНИЯ ЗНАКОВ ДОРОЖНОЙ ИНФРАСТРУКТУРЫ</span></b></a><br><font color=#00008f><i>Родионов В.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Математическое моделирование процессов и систем.&nbsp;Материалы XIII Международной молодежной научно-практической конференции. Стерлитамак, 2023.  С. 553-558.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+1</td></tr>
+
+
+
+<tr valign=middle id="arw50820897">
+<td align=center valign=top class="select-tr-left"><a name="x50820897"></a>
+<font color=#00008f><b>72.</b></font><br><input type=checkbox name="tid50820897" id="tid50820897"  onClick='if (this.checked) {RowSelect("arw50820897",1)} else {RowSelect("arw50820897",0)}'><div id="pdf_50820897" name="pdf_50820897"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=50820897"><b><span style="line-height:1.0;">РАЗРАБОТКА СПЕЦИАЛЬНОГО МАТЕМАТИЧЕСКОГО ОБЕСПЕЧЕНИЯ СИСТЕМЫ УПРАВЛЕНИЯ ПОТОКОМ ПОСТУПАЮЩИХ ЗАЯВОК</span></b></a><br><font color=#00008f><i>Олейникова С.А., Дятчина А.В.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=50820892">Вестник Воронежского государственного технического университета</a>. 
+2023. Т. 19. <a href="/contents.asp?id=50820892&selid=50820897">№&nbsp;2</a>.  С. 33-37.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+5</td></tr>
+
+
+
+<tr valign=middle id="arw54353090">
+<td align=center valign=top class="select-tr-left"><a name="x54353090"></a>
+<font color=#00008f><b>73.</b></font><br><input type=checkbox name="tid54353090" id="tid54353090"  onClick='if (this.checked) {RowSelect("arw54353090",1)} else {RowSelect("arw54353090",0)}'><div id="pdf_54353090" name="pdf_54353090"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=54353090"><b><span style="line-height:1.0;">РАЗРАБОТКА ПРОБЛЕМНО-ОРИЕНТИРОВАННОЙ СИСТЕМЫ ДЛЯ РЕШЕНИЯ ОПТИМИЗАЦИОННОЙ ЗАДАЧИ УПРАВЛЕНИЯ ПОТОКОМ ПОСТУПАЮЩИХ ЗАЯВОК</span></b></a><br><font color=#00008f><i>Дятчина А.В., Олейникова С.А., Недикова Т.Н.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=54353085">Вестник Воронежского государственного технического университета</a>. 
+2023. Т. 19. <a href="/contents.asp?id=54353085&selid=54353090">№&nbsp;4</a>.  С. 37-43.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+5</td></tr>
+
+
+
+<tr valign=middle id="arw54745975">
+<td align=center valign=top class="select-tr-left"><a name="x54745975"></a>
+<font color=#00008f><b>74.</b></font><br><input type=checkbox name="tid54745975" id="tid54745975"  onClick='if (this.checked) {RowSelect("arw54745975",1)} else {RowSelect("arw54745975",0)}'><div id="pdf_54745975" name="pdf_54745975"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=54745975"><b><span style="line-height:1.0;">ОБ ОДНОМ ПОДХОДЕ К РЕШЕНИЮ ЗАДАЧИ ПРОГНОЗИРОВАНИЯ ВЕЛИЧИНЫ ПОТРЕБЛЕНИЯ ЭЛЕКТРОЭНЕРГИИ С ИСПОЛЬЗОВАНИЕМ МЕТОДОВ МАШИННОГО ОБУЧЕНИЯ</span></b></a><br><font color=#00008f><i>Олейникова С.А., Бидненко К.А., Малюгин А.В.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=54745970">Вестник Воронежского государственного технического университета</a>. 
+2023. Т. 19. <a href="/contents.asp?id=54745970&selid=54745975">№&nbsp;5</a>.  С. 23-30.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+1</td></tr>
+
+
+
+<tr valign=middle id="arw53971950">
+<td align=center valign=top class="select-tr-left"><a name="x53971950"></a>
+<font color=#00008f><b>75.</b></font><br><input type=checkbox name="tid53971950" id="tid53971950"  onClick='if (this.checked) {RowSelect("arw53971950",1)} else {RowSelect("arw53971950",0)}'><div id="pdf_53971950" name="pdf_53971950"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=53971950"><b><span style="line-height:1.0;">АНАЛИЗ ПРОБЛЕМ ОБУЧЕНИЯ НЕЙРОННЫХ СЕТЕЙ И МЕТОДОВ ИХ УСТРАНЕНИЯ</span></b></a><br><font color=#00008f><i>Кашко В.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=53971940">Информационные технологии моделирования и управления</a>. 
+2023. Т. 132. <a href="/contents.asp?id=53971940&selid=53971950">№&nbsp;2</a>.  С. 124-128.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw53971944">
+<td align=center valign=top class="select-tr-left"><a name="x53971944"></a>
+<font color=#00008f><b>76.</b></font><br><input type=checkbox name="tid53971944" id="tid53971944"  onClick='if (this.checked) {RowSelect("arw53971944",1)} else {RowSelect("arw53971944",0)}'><div id="pdf_53971944" name="pdf_53971944"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=53971944"><b><span style="line-height:1.0;">ЭКСПЕРИМЕНТАЛЬНОЕ ТЕСТИРОВАНИЕ ЭВОЛЮЦИОННОГО ЧИСЛЕННОГО МЕТОДА РЕШЕНИЯ ЗАДАЧИ ОПТИМАЛЬНОГО ИСПОЛЬЗОВАНИЯ ОБЛАЧНЫХ РЕСУРСОВ</span></b></a><br><font color=#00008f><i>Капустин Н.С., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=53971940">Информационные технологии моделирования и управления</a>. 
+2023. Т. 132. <a href="/contents.asp?id=53971940&selid=53971944">№&nbsp;2</a>.  С. 95-99.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw49780399">
+<td align=center valign=top class="select-tr-left"><a name="x49780399"></a>
+<font color=#00008f><b>77.</b></font><br><input type=checkbox name="tid49780399" id="tid49780399"  onClick='if (this.checked) {RowSelect("arw49780399",1)} else {RowSelect("arw49780399",0)}'><div id="pdf_49780399" name="pdf_49780399"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=49780399"><b><span style="line-height:1.0;">ОПТИМИЗАЦИЯ УПРАВЛЕНИЯ ПРОИЗВОДСТВЕННЫМИ СИСТЕМАМИ НА БАЗЕ ГЕНЕТИЧЕСКИХ АЛГОРИТМОВ</span></b></a><br><font color=#00008f><i>Олейникова С.А., Барабанов В.Ф., Гребенникова Н.И., Белых М.А., Селищев И.А.</i></font><br>
+<font color=#00008f>
+
+Свидетельство о регистрации программы для ЭВМ RU&nbsp;2022681169, 10.11.2022.
+ Заявка&nbsp;№&nbsp;2022680852&nbsp;от&nbsp;30.10.2022.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw49544902">
+<td align=center valign=top class="select-tr-left"><a name="x49544902"></a>
+<font color=#00008f><b>78.</b></font><br><input type=checkbox name="tid49544902" id="tid49544902"  onClick='if (this.checked) {RowSelect("arw49544902",1)} else {RowSelect("arw49544902",0)}'><div id="pdf_49544902" name="pdf_49544902"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=49544902"><b><span style="line-height:1.0;">МАТЕМАТИЧЕСКАЯ МОДЕЛЬ И ОПТИМИЗАЦИОННАЯ ЗАДАЧА ДЛЯ ОРГАНИЗАЦИИ ОПТОВЫХ ПОСТАВОК</span></b></a><br><font color=#00008f><i>Медведева Е.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Научная опора Воронежской области.&nbsp;Сборник трудов победителей конкурса научно-исследовательских работ студентов и аспирантов ВГТУ по приоритетным направлениям развития науки и технологий. Отв. редактор И.Г. Дроздов. Воронеж, 2022.  С. 101-103.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw49544917">
+<td align=center valign=top class="select-tr-left"><a name="x49544917"></a>
+<font color=#00008f><b>79.</b></font><br><input type=checkbox name="tid49544917" id="tid49544917"  onClick='if (this.checked) {RowSelect("arw49544917",1)} else {RowSelect("arw49544917",0)}'><div id="pdf_49544917" name="pdf_49544917"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=49544917"><b><span style="line-height:1.0;">ОПТИМИЗАЦИОННАЯ ЗАДАЧА РАСПРЕДЕЛЕНИЯ ВИРТУАЛЬНЫХ МАШИН ПО СЕРВЕРАМ</span></b></a><br><font color=#00008f><i>Капустин Н.С., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Научная опора Воронежской области.&nbsp;Сборник трудов победителей конкурса научно-исследовательских работ студентов и аспирантов ВГТУ по приоритетным направлениям развития науки и технологий. Отв. редактор И.Г. Дроздов. Воронеж, 2022.  С. 127-130.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw50323804">
+<td align=center valign=top class="select-tr-left"><a name="x50323804"></a>
+<font color=#00008f><b>80.</b></font><br><input type=checkbox name="tid50323804" id="tid50323804"  onClick='if (this.checked) {RowSelect("arw50323804",1)} else {RowSelect("arw50323804",0)}'><div id="pdf_50323804" name="pdf_50323804"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=50323804"><b><span style="line-height:1.0;">ЭВОЛЮЦИОННЫЙ ЧИСЛЕННЫЙ МЕТОД РЕШЕНИЯ ЗАДАЧИ РАСПРЕДЕЛЕНИЯ ВИРТУАЛЬНЫХ МАШИН ПО СЕРВЕРАМ</span></b></a><br><font color=#00008f><i>Капустин Н.С., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Математическое моделирование процессов и систем.&nbsp;Материалы XII Международной молодежной научно-практической конференции. Отв. редактор С.В. Викторов. Стерлитамак, 2022.  С. 214-218.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+1</td></tr>
+
+
+
+<tr valign=middle id="arw49369731">
+<td align=center valign=top class="select-tr-left"><a name="x49369731"></a>
+<font color=#00008f><b>81.</b></font><br><input type=checkbox name="tid49369731" id="tid49369731"  onClick='if (this.checked) {RowSelect("arw49369731",1)} else {RowSelect("arw49369731",0)}'><div id="pdf_49369731" name="pdf_49369731"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=49369731"><b><span style="line-height:1.0;">ОСНОВНЫЕ ЭТАПЫ ЭВOЛЮЦИОННОГО ЧИСЛЕННОГО МЕТОДА ДЛЯ ОПРЕДЕЛЕНИЯ ПАРАМЕТРОВ МНОГОСТАДИЙНОЙ СТОХАСТИЧЕСКОЙ СИСТЕМЫ</span></b></a><br><font color=#00008f><i>Олейникова С.А., Селищев И.А., Тюников Д.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=49369722">Вестник Воронежского государственного технического университета</a>. 
+2022. Т. 18. <a href="/contents.asp?id=49369722&selid=49369731">№&nbsp;4</a>.  С. 64-70.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw48571305">
+<td align=center valign=top class="select-tr-left"><a name="x48571305"></a>
+<font color=#00008f><b>82.</b></font><br><input type=checkbox name="tid48571305" id="tid48571305"  onClick='if (this.checked) {RowSelect("arw48571305",1)} else {RowSelect("arw48571305",0)}'><div id="pdf_48571305" name="pdf_48571305"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=48571305"><b><span style="line-height:1.0;">РЕАЛИЗАЦИЯ ПРИЛОЖЕНИЯ ДЛЯ АВТОМАТИЗАЦИИ СБОРА И ОБРАБОТКИ ЗАЯВОК ВНУТРИ КОМПАНИИ ПО ПРОИЗВОДСТВУ ШИН С ИСПОЛЬЗОВАНИЕМ LOW CODE ПЛАТФОРМЫ ОТ MICROSOFT</span></b></a><br><font color=#00008f><i>Селищев И.А., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=48571300">Информационные технологии моделирования и управления</a>. 
+2022. Т. 128. <a href="/contents.asp?id=48571300&selid=48571305">№&nbsp;2</a>.  С. 109-113.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw48571309">
+<td align=center valign=top class="select-tr-left"><a name="x48571309"></a>
+<font color=#00008f><b>83.</b></font><br><input type=checkbox name="tid48571309" id="tid48571309"  onClick='if (this.checked) {RowSelect("arw48571309",1)} else {RowSelect("arw48571309",0)}'><div id="pdf_48571309" name="pdf_48571309"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=48571309"><b><span style="line-height:1.0;">ОСНОВНЫЕ ЭТАПЫ ГЕНЕТИЧЕСКОГО АЛГОРИТМА ДЛЯ РЕШЕНИЯ ЗАДАЧИ ПЛАНИРОВАНИЯ ВРЕМЕНИ НАЧАЛА РАБОТ И ЗАКРЕПЛЕНИЯ ЗА НИМИ ИСПОЛНИТЕЛЕЙ</span></b></a><br><font color=#00008f><i>Тюников Д.А., Олейникова С.А., Селищев И.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=48571300">Информационные технологии моделирования и управления</a>. 
+2022. Т. 128. <a href="/contents.asp?id=48571300&selid=48571309">№&nbsp;2</a>.  С. 130-134.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw48571311">
+<td align=center valign=top class="select-tr-left"><a name="x48571311"></a>
+<font color=#00008f><b>84.</b></font><br><input type=checkbox name="tid48571311" id="tid48571311"  onClick='if (this.checked) {RowSelect("arw48571311",1)} else {RowSelect("arw48571311",0)}'><div id="pdf_48571311" name="pdf_48571311"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=48571311"><b><span style="line-height:1.0;">МУЛЬТИАГЕНТНЫЙ ПОДХОД ДЛЯ СИСТЕМЫ УПРАВЛЕНИЯ ЖЕЛЕЗНОДОРОЖНЫМ ТРАНСПОРТОМ</span></b></a><br><font color=#00008f><i>Шумай Н.С., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=48571300">Информационные технологии моделирования и управления</a>. 
+2022. Т. 128. <a href="/contents.asp?id=48571300&selid=48571311">№&nbsp;2</a>.  С. 137-140.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+1</td></tr>
+
+
+
+<tr valign=middle id="arw49127151">
+<td align=center valign=top class="select-tr-left"><a name="x49127151"></a>
+<font color=#00008f><b>85.</b></font><br><input type=checkbox name="tid49127151" id="tid49127151"  onClick='if (this.checked) {RowSelect("arw49127151",1)} else {RowSelect("arw49127151",0)}'><div id="pdf_49127151" name="pdf_49127151"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=49127151"><b><span style="line-height:1.0;">РЕАЛИЗАЦИЯ ЧИСЛЕННЫХ МЕТОДОВ ОЦЕНКИ ВЕРОЯТНОСТНО-ВРЕМЕННЫХ ХАРАКТЕРИСТИК МНОЖЕСТВА РАБОТ В ВИДЕ КОМПЛЕКСА ПРОБЛЕМНО-ОРИЕНТИРОВАННЫХ ПРОГРАММ</span></b></a><br><font color=#00008f><i>Олейникова С.А., Селищев И.А., Недикова Т.Н.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=49127135">Моделирование, оптимизация и информационные технологии</a>. 
+2022. Т. 10. <a href="/contents.asp?id=49127135&selid=49127151">№&nbsp;2&nbsp;(37)</a>. 
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw50812370">
+<td align=center valign=top class="select-tr-left"><a name="x50812370"></a>
+<font color=#00008f><b>86.</b></font><br><input type=checkbox name="tid50812370" id="tid50812370"  onClick='if (this.checked) {RowSelect("arw50812370",1)} else {RowSelect("arw50812370",0)}'><div id="pdf_50812370" name="pdf_50812370"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=50812370"><b><span style="line-height:1.0;">INDIVIDUALIZATION OF TEACHING COMPUTER SCIENCE TO STUDENTS OF A TECHNICAL UNIVERSITY</span></b></a><br><font color=#00008f><i>Kravets O.Ja., Barabanov V.F., Nedikova T.N., Akinina Yu.S., Barabanov A.V., Oleinikova S.A., Streltsov R.S.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Proceedings II International Scientific Conference on Advances in Science, Engineering and Digital Education (ASEDU-II-2021).&nbsp;Conference Proceedings. Krasnoyarsk, 2022.  С. 50011.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw82879263">
+<td align=center valign=top class="select-tr-left"><a name="x82879263"></a>
+<font color=#00008f><b>87.</b></font><br><input type=checkbox name="tid82879263" id="tid82879263"  onClick='if (this.checked) {RowSelect("arw82879263",1)} else {RowSelect("arw82879263",0)}'><div id="pdf_82879263" name="pdf_82879263"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=82879263"><b><span style="line-height:1.0;">МАТЕМАТИЧЕСКОЕ МОДЕЛИРОВАНИЕ И СИСТЕМЫ МАССОВОГО ОБСЛУЖИВАНИЯ</span></b></a><br><font color=#00008f><i>Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ Воронеж, 2021. 
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+28</td></tr>
+
+
+
+<tr valign=middle id="arw82879362">
+<td align=center valign=top class="select-tr-left"><a name="x82879362"></a>
+<font color=#00008f><b>88.</b></font><br><input type=checkbox name="tid82879362" id="tid82879362"  onClick='if (this.checked) {RowSelect("arw82879362",1)} else {RowSelect("arw82879362",0)}'><div id="pdf_82879362" name="pdf_82879362"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=82879362"><b><span style="line-height:1.0;">ЧИСЛЕННЫЕ МЕТОДЫ РЕШЕНИЯ ОПТИМИЗАЦИОННЫХ ЗАДАЧ</span></b></a><br><font color=#00008f><i>Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ Воронеж, 2021. 
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+6</td></tr>
+
+
+
+<tr valign=middle id="arw46114051">
+<td align=center valign=top class="select-tr-left"><a name="x46114051"></a>
+<font color=#00008f><b>89.</b></font><br><input type=checkbox name="tid46114051" id="tid46114051"  onClick='if (this.checked) {RowSelect("arw46114051",1)} else {RowSelect("arw46114051",0)}'><div id="pdf_46114051" name="pdf_46114051"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=46114051"><b><span style="line-height:1.0;">АНАЛИЗ СУЩЕСТВУЮЩИХ МЕТОДОВ И АЛГОРИТМОВ РЕШЕНИЯ ОПТИМИЗАЦИОННОЙ ЗАДАЧИ О РЮКЗАКЕ</span></b></a><br><font color=#00008f><i>Айвазян К.А., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Оптимизация и моделирование в автоматизированных системах.&nbsp;Труды Международной молодежной научной школы. Воронеж, 2021.  С. 101-105.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw46114053">
+<td align=center valign=top class="select-tr-left"><a name="x46114053"></a>
+<font color=#00008f><b>90.</b></font><br><input type=checkbox name="tid46114053" id="tid46114053"  onClick='if (this.checked) {RowSelect("arw46114053",1)} else {RowSelect("arw46114053",0)}'><div id="pdf_46114053" name="pdf_46114053"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=46114053"><b><span style="line-height:1.0;">ОСОБЕННОСТИ ИМИТАЦИОННОЙ МОДЕЛИ ДИСПЕТЧЕРСКОГО УПРАВЛЕНИЯ ШАХТНЫМ ТРАНСПОРТОМ</span></b></a><br><font color=#00008f><i>Бозюкова Е.Ю., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Оптимизация и моделирование в автоматизированных системах.&nbsp;Труды Международной молодежной научной школы. Воронеж, 2021.  С. 106-109.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+1</td></tr>
+
+
+
+<tr valign=middle id="arw46520420">
+<td align=center valign=top class="select-tr-left"><a name="x46520420"></a>
+<font color=#00008f><b>91.</b></font><br><input type=checkbox name="tid46520420" id="tid46520420"  onClick='if (this.checked) {RowSelect("arw46520420",1)} else {RowSelect("arw46520420",0)}'><div id="pdf_46520420" name="pdf_46520420"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=46520420"><b><span style="line-height:1.0;">ОБЗОР МОДЕЛЕЙ ЭПИДЕМИИ SEIR, SEIRD, SEIR-HCD ДЛЯ МОДЕЛИРОВАНИЯ РАСПРОСТРАНЕНИЯ COVID-19</span></b></a><br><font color=#00008f><i>Ключанских Е.А., Олейникова С.А., Аралов М.Н.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Научная опора Воронежской области.&nbsp;Сборник трудов победителей конкурса научно-исследовательских работ студентов и аспирантов ВГТУ по приоритетным направлениям развития науки и технологий. Воронеж, 2021.  С. 115-117.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw46520446">
+<td align=center valign=top class="select-tr-left"><a name="x46520446"></a>
+<font color=#00008f><b>92.</b></font><br><input type=checkbox name="tid46520446" id="tid46520446"  onClick='if (this.checked) {RowSelect("arw46520446",1)} else {RowSelect("arw46520446",0)}'><div id="pdf_46520446" name="pdf_46520446"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=46520446"><b><span style="line-height:1.0;">ПРОЕКТИРОВАНИЕ СТРУКТУРЫ БАЗЫ ДАННЫХ ДЛЯ РЕШЕНИЯ ОПТИМИЗАЦИОННОЙ ЗАДАЧИ ОПТОВЫХ ПОСТАВОК</span></b></a><br><font color=#00008f><i>Медведева Е.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Научная опора Воронежской области.&nbsp;Сборник трудов победителей конкурса научно-исследовательских работ студентов и аспирантов ВГТУ по приоритетным направлениям развития науки и технологий. Воронеж, 2021.  С. 198-200.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw46520393">
+<td align=center valign=top class="select-tr-left"><a name="x46520393"></a>
+<font color=#00008f><b>93.</b></font><br><input type=checkbox name="tid46520393" id="tid46520393"  onClick='if (this.checked) {RowSelect("arw46520393",1)} else {RowSelect("arw46520393",0)}'><div id="pdf_46520393" name="pdf_46520393"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=46520393"><b><span style="line-height:1.0;">ИНТЕРПРЕТАЦИЯ РЕЗУЛЬТАТОВ ВЫЧИСЛИТЕЛЬНОГО ЭКСПЕРИМЕНТА ДЛЯ ОЦЕНКИ ВЕРОЯТНОСТНО-ВРЕМЕННЫХ ХАРАКТЕРИСТИК МОДЕЛИ С ИСПОЛЬЗОВАНИЕМ АППАРАТА ИМИТАЦИОННОГО МОДЕЛИРОВАНИЯ</span></b></a><br><font color=#00008f><i>Селищев И.А., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Научная опора Воронежской области.&nbsp;Сборник трудов победителей конкурса научно-исследовательских работ студентов и аспирантов ВГТУ по приоритетным направлениям развития науки и технологий. Воронеж, 2021.  С. 45-49.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+1</td></tr>
+
+
+
+<tr valign=middle id="arw48473352">
+<td align=center valign=top class="select-tr-left"><a name="x48473352"></a>
+<font color=#00008f><b>94.</b></font><br><input type=checkbox name="tid48473352" id="tid48473352"  onClick='if (this.checked) {RowSelect("arw48473352",1)} else {RowSelect("arw48473352",0)}'><div id="pdf_48473352" name="pdf_48473352"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=48473352"><b><span style="line-height:1.0;">МАТЕМАТИЧЕСКАЯ МОДЕЛЬ И ОПТИМИЗАЦИОННАЯ ЗАДАЧА ПОИСКА ОПТИМАЛЬНОГО ВРЕМЕНИ НАЧАЛА РАБОТ И ИСПОЛНИТЕЛЕЙ ДЛЯ МНОГОСТАДИЙНЫХ СТОХАСТИЧЕСКИХ СИСТЕМ</span></b></a><br><font color=#00008f><i>Селищев И.А., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+ В сборнике: Математическое моделирование процессов и систем.&nbsp;Материалы XI Международной молодежной научно-практической конференции. Отв. редактор С.В. Викторов. Стерлитамак, 2021.  С. 142-147.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw45644540">
+<td align=center valign=top class="select-tr-left"><a name="x45644540"></a>
+<font color=#00008f><b>95.</b></font><br><input type=checkbox name="tid45644540" id="tid45644540"  onClick='if (this.checked) {RowSelect("arw45644540",1)} else {RowSelect("arw45644540",0)}'><div id="pdf_45644540" name="pdf_45644540"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=45644540"><b><span style="line-height:1.0;">ИМИТАЦИОННАЯ МОДЕЛЬ ДЛЯ АНАЛИЗА ВЕРОЯТНОСТНО-ВРЕМЕННЫХ ХАРАКТЕРИСТИК ДЛИТЕЛЬНОСТИ ВЫПОЛНЕНИЯ КОМПЛЕКСА РАБОТ</span></b></a><br><font color=#00008f><i>Олейникова С.А., Селищев И.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=45644533">Вестник Воронежского государственного технического университета</a>. 
+2021. Т. 17. <a href="/contents.asp?id=45644533&selid=45644540">№&nbsp;2</a>.  С. 42-47.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+4</td></tr>
+
+
+
+<tr valign=middle id="arw46520773">
+<td align=center valign=top class="select-tr-left"><a name="x46520773"></a>
+<font color=#00008f><b>96.</b></font><br><input type=checkbox name="tid46520773" id="tid46520773"  onClick='if (this.checked) {RowSelect("arw46520773",1)} else {RowSelect("arw46520773",0)}'><div id="pdf_46520773" name="pdf_46520773"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=46520773"><b><span style="line-height:1.0;">УПРАВЛЕНИЕ МНОГОСТАДИЙНОЙ ПРОИЗВОДСТВЕННОЙ СИСТЕМОЙ НА ОСНОВЕ ВЫБОРА МЕХАНИЗМОВ СТИМУЛИРОВАНИЯ</span></b></a><br><font color=#00008f><i>Болнокина Е.В., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=46520772">Информационные технологии моделирования и управления</a>. 
+2021. Т. 125. <a href="/contents.asp?id=46520772&selid=46520773">№&nbsp;3</a>.  С. 164-170.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw45970621">
+<td align=center valign=top class="select-tr-left"><a name="x45970621"></a>
+<font color=#00008f><b>97.</b></font><br><input type=checkbox name="tid45970621" id="tid45970621"  onClick='if (this.checked) {RowSelect("arw45970621",1)} else {RowSelect("arw45970621",0)}'><div id="pdf_45970621" name="pdf_45970621"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=45970621"><b><span style="line-height:1.0;">МАТЕМАТИЧЕСКАЯ МОДЕЛЬ И АЛГОРИТМ РЕШЕНИЯ ЗАДАЧИ ПЛАНИРОВАНИЯ РАБОТЫ МНОГОФАЗНЫХ СИСТЕМ С ГЕТЕРОГЕННЫМИ РЕСУРСАМИ И ВРЕМЕННЫМИ ОГРАНИЧЕНИЯМИ</span></b></a><br><font color=#00008f><i>Селищев И.А., Олейникова С.А.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=45970614">Программные системы и вычислительные методы</a>. 
+2021. <a href="/contents.asp?id=45970614&selid=45970621">№&nbsp;1</a>.  С. 35-45.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+3</td></tr>
+
+
+
+<tr valign=middle id="arw46869966">
+<td align=center valign=top class="select-tr-left"><a name="x46869966"></a>
+<font color=#00008f><b>98.</b></font><br><input type=checkbox name="tid46869966" id="tid46869966"  onClick='if (this.checked) {RowSelect("arw46869966",1)} else {RowSelect("arw46869966",0)}'><div id="pdf_46869966" name="pdf_46869966"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=46869966"><b><span style="line-height:1.0;">FUNDAMENTALS OF OPTIMAL QUALITY MANAGEMENT IN A MULTIPHASE MULTICHANNEL SERVICE SYSTEM FOR HETEROGENEOUS CHANNELS AND INCOMING FLOW OF REQUESTS IN CONSTRUCTION PROJECT MANAGEMENT SYSTEMS</span></b></a><br><font color=#00008f><i>Kravets O.J., Oleinikova S.A., Nguyen S.L.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=46795681">Quality - Access to Success</a>. 
+2021. Т. 22. <a href="/contents.asp?id=46795681&selid=46869966">№&nbsp;182</a>.  С. 56-58.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+0</td></tr>
+
+
+
+<tr valign=middle id="arw93488434">
+<td align=center valign=top class="select-tr-left"><a name="x93488434"></a>
+<font color=#00008f><b>99.</b></font><br><input type=checkbox name="tid93488434" id="tid93488434"  onClick='if (this.checked) {RowSelect("arw93488434",1)} else {RowSelect("arw93488434",0)}'><div id="pdf_93488434" name="pdf_93488434"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=93488434"><b><span style="line-height:1.0;">SIMULATION MODEL FOR CALCULATING THE PROBABILISTIC AND TEMPORAL CHARACTERISTICS OF THE PROJECT AND THE RISKS OF ITS UNTIMELY COMPLETION</span></b></a><br><font color=#00008f><i>Oleynikova S.A., Selishchev I.A., Kravets O.Y., Rakhman P.A., Aksenov I.A.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=93481874">International Journal on Information Technologies and Security</a>. 
+2021. Т. 13. <a href="/contents.asp?id=93481874&selid=93488434">№&nbsp;2</a>.  С. 55-62.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+2</td></tr>
+
+
+
+<tr valign=middle id="arw93501654">
+<td align=center valign=top class="select-tr-left"><a name="x93501654"></a>
+<font color=#00008f><b>100.</b></font><br><input type=checkbox name="tid93501654" id="tid93501654"  onClick='if (this.checked) {RowSelect("arw93501654",1)} else {RowSelect("arw93501654",0)}'><div id="pdf_93501654" name="pdf_93501654"></div>
+
+</td>
+<td align=left valign=top>
+<span style="overflow-wrap: break-word;">
+
+<a href="/item.asp?id=93501654"><b><span style="line-height:1.0;">THE GENERAL SCHEME OF THE GENETIC ALGORITHM FOR SOLVING THE TASK SCHEDULING PROBLEM FOR A MULTISTAGE SYSTEM AND ASSIGNING TIME FOR JOBS</span></b></a><br><font color=#00008f><i>Oleynikova S.A., Kravets O.Y., Aksenov I.A., Francisco O.Y., Rakhman P.A., Atlasov I.V.</i></font><br>
+<font color=#00008f>
+
+<a href="/contents.asp?id=93497206">International Journal on Information Technologies and Security</a>. 
+2021. Т. 13. <a href="/contents.asp?id=93497206&selid=93501654">№&nbsp;4</a>.  С. 47-58.
+</span>
+</td><td align=center valign=middle class="select-tr-right">
+4</td></tr>
+
+
+
+</table>
+
+
+<SCRIPT LANGUAGE="JavaScript">
+document.getElementById('totalcited').innerHTML=644;
+</SCRIPT>
+
+
+<div style="width:578px; height:24px; border:#7f9db9 1px solid;padding:0;margin:20px 0 0 0; text-align:left; border-radius: 12px;" id="pages">
+<table width=578 height=24 cellspacing=1 cellpadding=3 border=0>
+<tr align=center valign=middle class="menurb">
+<td width=15% nowrap><a href="javascript:goto_page(1)">В&nbsp;начало</a></td>
+<td width=10% class="mouse-hovergr" nowrap><font color=#aaaaaa><<</font></td>
+
+<td width=5% class="mouse-hovergr" bgcolor=#e8e8e8 nowrap><font color=#F26C4F>1</font></td>
+
+<td width=5% class="mouse-hovergr" bgcolor=#f5f5f5 nowrap><a href="javascript:goto_page(2)">2</a></td>
+
+<td width=5% class="mouse-hovergr" bgcolor=#f5f5f5 nowrap><a href="javascript:goto_page(3)">3</a></td>
+
+<td width=35% nowrap></td>
+
+<td width=10% class="mouse-hovergr" nowrap><a title="Следующая страница" href="javascript:goto_page(2)">&gt;&gt;</a></td>
+<td width=15% nowrap><a href="javascript:goto_page(3)">В&nbsp;конец</a></td>
+</tr>
+</table>
+</div>
+
+<br>
+</td></tr></table>
+
+</td>
+<td align=right valign=top>
+
+<div id="panel_default" style="position: relative; width: 200px; height:0; margin: 0; border: 1px; padding: 0"></div>
+<div id="panel" style="position: relative; width: 200px; margin: 0; border: 0; padding: 0">
+
+<div style="width: 190px;" class="right-panel">
+
+<table width=190 cellspacing=0 cellpadding=3 border=0>
+
+<tr><td colspan=2 align=center valign=top><font color=#F26C4F><b>ИНСТРУМЕНТЫ</b></font><br><img src="/pic/1pix.gif" vspace=1><br></td></tr>
+
+
+<tr><td width=15% align=right valign=top>
+<a href="javascript:goto_page(2)"><img src="images/but_orange.gif" width=15 height=15 hspace=3 border=0></a></td>
+<td width=85% align=left valign=middle><a href="javascript:goto_page(2)">Следующая страница</a>
+</td></tr>
+<tr><td colspan=2><div style="height:5px;"></div></td></tr>
+
+
+<tr><td width=15% align=right valign=top>
+<a href="javascript:select_all()"><img src="images/but_orange.gif" width=15 height=15 hspace=3 border=0></a></td>
+<td width=85% align=left valign=middle><a href="javascript:select_all()">Выделить все публикации на этой странице</a>
+</td></tr>
+<tr><td width=15% align=right valign=top>
+<a href="javascript:deselect_all()"><img src="images/but_orange.gif" width=15 height=15 hspace=3 border=0></a></td>
+<td width=85% align=left valign=middle><a href="javascript:deselect_all()">Снять выделение</a>
+</td></tr>
+
+<tr><td colspan=2><div style="height:5px;"></div></td></tr>
+<tr><td width=15% align=right valign=top>
+<a href="javascript:itembox_add()"><img src="images/but_orange.gif" width=15 height=15 hspace=3 border=0></a></td>
+<td width=85% align=left valign=middle><a href="javascript:itembox_add()">Добавить выделенные публикации в подборку</a></td></tr>
+
+<tr><td width=15% align=right valign=top>
+<a href="javascript:itembox_add_all()"><img src="images/but_orange.gif" width=15 height=15 hspace=3 border=0></a></td>
+<td width=85% align=left valign=middle><a href="javascript:itembox_add_all()">Добавить все публикации автора в подборку</a></td></tr>
+
+<tr><td colspan=2><div style="height:5px;"></div></td></tr>
+<tr><td width=15% align=right valign=top>
+<a href="cit_author_items.asp?id=400000"><img src="images/but_orange.gif" width=15 height=15 hspace=3 border=0></a></td>
+<td width=85% align=left valign=middle><a href="cit_author_items.asp?id=400000">Список публикаций, ссылающихся на работы автора</a>
+</td></tr>
+
+<tr><td width=15% align=right valign=top>
+<a href="javascript:show_author_refs(400000)"><img src="images/but_orange.gif" width=15 height=15 hspace=3 border=0></a></td>
+<td width=85% align=left valign=middle><a href="javascript:show_author_refs(400000)">Список ссылок на работы автора</a>
+</td></tr>
+
+
+
+<tr><td width=15% align=right valign=top>
+<a href="author_profile.asp?id=400000"><img src="/pic/stat.gif" width=12 height=13 hspace=4 border=0></a></td>
+<td width=85% align=left valign=middle><a href="author_profile.asp?authorid=400000">Анализ публикационной активности автора</a>
+</td></tr>
+
+
+<tr><td colspan=2><div style="height:5px;"></div></td></tr>
+<tr><td width=15% align=right valign=top>
+<a href="/projects/science_index/author_tutorial.asp"><img src="images/but_orange.gif" width=15 height=15 hspace=3 border=0></a></td>
+<td width=85% align=left valign=middle><a href="/projects/science_index/author_tutorial.asp">Инструкция для авторов по работе в системе SCIENCE INDEX</a>
+</td></tr>
+
+
+<tr><td colspan=2><div style="height:5px;"></div></td></tr>
+<tr><td width=15% align=right valign=top>
+<a href="authors.asp"><img src="images/but_orange.gif" width=15 height=15 hspace=3 border=0></a></td>
+<td width=85% align=left valign=middle><a href="authors.asp">Авторский указатель</a>
+</td></tr>
+
+<tr><td width=15% align=right valign=top>
+<a href="querybox.asp"><img src="images/but_orange.gif" width=15 height=15 hspace=3 border=0></a></td>
+<td width=85% align=left valign=middle><a href="querybox.asp">Поиск публикаций</a>
+</td></tr>
+
+
+
+
+</table>
+</div>
+
+</div>
+
+</td></tr></table>
+</td></tr></table>
+</FORM>
+
+<SCRIPT LANGUAGE="JavaScript">
+
+$(function() {
+$(".help").tooltip({
+	position: "top right",
+	offset: [-15, -100],
+	effect: "fade", 
+	fadeInSpeed: 400, 
+	fadeOutSpeed: 400, 
+	delay: 400,  
+	predelay: 400,
+	opacity: 1.0
+});
+});
+</script>
+
+
+<br><br>
+<table width=970 height=40 border=0 cellpadding=0 cellspacing=0 id="footer">
+<tr align=center valign=middle class="menug">
+<td width=15% valign="bottom">
+
+</td>
+<td width=70%><font color=#00008f><span style="position: relative; top: 3px; right: 15px; color: #F26C4F;">*</span><a href="/copyright.asp">&copy; 2000-2026 ООО НАУЧНАЯ ЭЛЕКТРОННАЯ БИБЛИОТЕКА. Все права защищены</a></font><span style="position: relative; top: 3px; left: 15px; color: #F26C4F;">*</span></td>
+<td width=15% valign="bottom">
+
+</td>
+</tr></table>
+
+<!-- Yandex.Metrika -->
+<div style="display:none;"><script type="text/javascript">
+(function(w, c) {
+    (w[c] = w[c] || []).push(function() {
+        try {
+            w.yaCounter171463 = new Ya.Metrika(171463);
+        } catch(e) {}
+    });
+})(window, 'yandex_metrika_callbacks');
+</script></div>
+<script src="//mc.yandex.ru/metrika/watch.js" type="text/javascript" defer="defer"></script>
+<noscript><div style="position:absolute"><img src="//mc.yandex.ru/watch/171463" alt="" /></div></noscript>
+<!-- /Yandex.Metrika -->
+
+
+
+
+<br><br><br>
+</td></tr></table>
+
+</html>
+

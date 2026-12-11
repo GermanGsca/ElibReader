@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Properties>
+        <Property name="logDir">logs</Property>
+        <Property name="filePattern">%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{40} - %msg%n</Property>
+    </Properties>
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} %-5level %logger{20} - %msg%n" charset="UTF-8"/>
+        </Console>
+        <RollingFile name="File"
+                     fileName="${logDir}/elibrary-analyzer.log"
+                     filePattern="${logDir}/elibrary-analyzer-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="${filePattern}" charset="UTF-8"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy/>
+                <SizeBasedTriggeringPolicy size="5 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="5"/>
+        </RollingFile>
+    </Appenders>
+    <Loggers>
+        <Logger name="ru.spbgut.ib2514.elibrary" level="debug"/>
+        <Logger name="io.restassured" level="warn"/>
+        <Logger name="org.apache" level="warn"/>
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+        </Root>
+    </Loggers>
+</Configuration>
